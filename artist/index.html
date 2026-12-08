@@ -3,59 +3,44 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>작가 아틀리에 · アトリエ</title>
+<title>아틀리에 · アトリエ</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="style.css">
+<!-- ?v= 값은 파일을 고칠 때마다 올려야 브라우저 캐시에 남은 예전 파일을 쓰지 않음 -->
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <header class="topbar">
   <a href="../index.html" class="logo">아틀리에<small>アトリエ</small></a>
-  <input id="search" type="search" placeholder="작품, 태그 검색">
-  <button id="addBtn" class="add">＋ 작품 추가</button>
+  <a href="#/" class="crumb" id="crumb" hidden>← 작가 목록</a>
+  <input id="search" type="search" placeholder="작가, 작품 검색">
+  <button id="addBtn" class="add">＋ 작가 추가</button>
 </header>
 
-<section class="cover" id="cover"></section>
-<section class="profile" id="profile"></section>
-
-<nav class="tabs">
-  <button data-tab="gallery" class="active">갤러리<small>ギャラリー</small></button>
-  <button data-tab="releases">신간·굿즈<small>頒布物</small></button>
-  <button data-tab="events">행사 이력<small>イベント</small></button>
-</nav>
-
-<main>
-  <section id="tab-gallery">
-    <div class="chips" id="chips"></div>
-    <div class="masonry" id="grid"></div>
-    <p class="empty" id="empty" hidden>조건에 맞는 작품이 없음 (´・ω・`)</p>
-  </section>
-  <section id="tab-releases" hidden><div class="releases" id="releaseList"></div></section>
-  <section id="tab-events" hidden><ol class="timeline" id="timeline"></ol></section>
-</main>
+<main id="main"></main>
 
 <div class="lightbox" id="lightbox" hidden>
   <button class="lb-close" aria-label="닫기">✕</button>
   <button class="lb-nav prev" aria-label="이전">‹</button>
   <figure>
-    <img id="lbImg" alt="">
+    <img id="lbImg" alt="" referrerpolicy="no-referrer">
     <figcaption id="lbCap"></figcaption>
   </figure>
   <button class="lb-nav next" aria-label="다음">›</button>
 </div>
 
-<dialog id="addDialog">
-  <form method="dialog" id="addForm">
-    <h3>작품 추가 <small>新規投稿</small></h3>
-    <label>제목<input name="title" required></label>
+<dialog id="artistDialog">
+  <form method="dialog" id="artistForm">
+    <h3>작가 추가 <small>作家登録</small></h3>
     <div class="two">
-      <label>분류
-        <select name="type"><option>일러스트</option><option>동인지</option><option>굿즈</option></select>
-      </label>
-      <label>연도<input name="year" type="number" value="2026"></label>
+      <label>이름<input name="name" required></label>
+      <label>원어 이름<input name="native" placeholder="はまじあき"></label>
     </div>
-    <label>태그 (쉼표로 구분)<input name="tags" placeholder="판타지, 풍경"></label>
-    <label>이미지 URL<input name="image" type="url"></label>
-    <label>설명<textarea name="desc" rows="2"></textarea></label>
+    <label>썸네일 이미지 URL<input name="thumb" type="url" required></label>
+    <label>프로필 사진 URL<input name="avatar" type="url"></label>
+    <label>배너 이미지 URL (선택)<input name="cover" type="url"></label>
+    <label>태그 (쉼표 구분)<input name="tags" placeholder="동인, 일러스트"></label>
+    <label>소개<textarea name="bio" rows="2"></textarea></label>
+    <label>대표 링크 URL (선택)<input name="link" type="url" placeholder="https://x.com/..."></label>
     <div class="row">
       <button value="cancel" formnovalidate>취소</button>
       <button value="ok" class="primary">저장</button>
@@ -63,7 +48,27 @@
   </form>
 </dialog>
 
-<script src="data.js"></script>
-<script src="app.js"></script>
+<dialog id="workDialog">
+  <form method="dialog" id="workForm">
+    <h3>작품 추가 <small>作品登録</small></h3>
+    <label>제목<input name="title" required></label>
+    <div class="two">
+      <label>분류
+        <select name="type"><option>일러스트</option><option>동인지</option><option>만화</option><option>굿즈</option><option>TV 애니</option><option>소설</option></select>
+      </label>
+      <label>연도<input name="year" type="number" value="2026"></label>
+    </div>
+    <label>이미지 URL<input name="cover" type="url" required></label>
+    <label>역할 (선택)<input name="role" placeholder="글·그림"></label>
+    <label>링크 (선택)<input name="url" type="url"></label>
+    <div class="row">
+      <button value="cancel" formnovalidate>취소</button>
+      <button value="ok" class="primary">저장</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="data.js?v=3"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>
