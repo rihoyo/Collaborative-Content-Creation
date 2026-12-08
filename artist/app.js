@@ -11,13 +11,12 @@ function hash(str) {
 
 // 이미지가 없는 항목용 그라데이션 플레이스홀더 (외부 의존성 없이 SVG 로 생성)
 function placeholder(seed, ratio = 1, label = "") {
-  const w = 400, h = Math.round(w * ratio), hue = hash(seed) % 360;
+  const w = 400, h = Math.round(w * ratio), hue = 260 + (hash(seed) % 100); // 보라~핑크 계열만 사용
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}">
-    <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="hsl(${hue},65%,72%)"/><stop offset="1" stop-color="hsl(${(hue + 50) % 360},55%,45%)"/>
-    </linearGradient></defs>
-    <rect width="100%" height="100%" fill="url(#g)"/>
-    <text x="50%" y="50%" fill="rgba(255,255,255,.9)" font-size="26" font-family="sans-serif" text-anchor="middle">${esc(label)}</text>
+    <defs><pattern id="p" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="9" cy="9" r="1.6" fill="hsl(${hue},80%,82%)"/></pattern></defs>
+    <rect width="100%" height="100%" fill="hsl(${hue},90%,95%)"/>
+    <rect width="100%" height="100%" fill="url(#p)"/>
+    <text x="50%" y="50%" fill="hsl(${hue},45%,55%)" font-size="24" font-weight="700" font-family="sans-serif" text-anchor="middle">${esc(label)}</text>
   </svg>`;
   return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
 }
@@ -32,15 +31,16 @@ const allWorks = () => [...loadAdded(), ...WORKS];
 
 function renderProfile() {
   const avatar = ARTIST.avatar || placeholder(ARTIST.handle, 1, ARTIST.name.slice(0, 1));
+  $("#cover").style.backgroundImage = `url("${ARTIST.cover || placeholder(ARTIST.name + "cover", 0.2, "")}")`;
   $("#profile").innerHTML = `
     <img class="avatar" src="${avatar}" alt="">
-    <div>
+    <div class="who">
       <h1>${esc(ARTIST.name)}</h1>
       <div class="handle">${esc(ARTIST.handle)}</div>
       <p>${esc(ARTIST.bio)}</p>
       <div>${ARTIST.tags.map((t) => `<span class="tag">#${esc(t)}</span>`).join("")}</div>
-      <div class="links">${ARTIST.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("")}</div>
-    </div>`;
+    </div>
+    <div class="links">${ARTIST.links.map((l, i) => `<a class="${i === 0 ? "main" : ""}" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("")}</div>`;
 }
 
 function renderChips() {
@@ -66,6 +66,7 @@ function renderGrid() {
     .map((w, i) => `
       <div class="tile" data-i="${i}">
         <img src="${imgOf(w)}" alt="${esc(w.title)}" loading="lazy">
+        ${w.type !== "일러스트" ? `<span class="sticker">${esc(w.type)}</span>` : ""}
         <div class="meta">${esc(w.title)}<small>${esc(w.type)} · ${w.year}</small></div>
       </div>`)
     .join("");
@@ -74,18 +75,23 @@ function renderGrid() {
 
 function renderReleases() {
   const rows = allWorks().filter((w) => w.type !== "일러스트").sort((a, b) => b.year - a.year);
-  $("#releaseTable").innerHTML = `
-    <thead><tr><th></th><th>제목</th><th>분류</th><th>연도</th><th>사양</th><th>가격</th></tr></thead>
-    <tbody>${rows.map((w) => `
-      <tr data-id="${w.id}">
-        <td><img src="${imgOf(w)}" alt=""></td><td>${esc(w.title)}</td><td>${esc(w.type)}</td>
-        <td>${w.year}</td><td>${esc(w.desc)}</td><td>${esc(w.price || "-")}</td>
-      </tr>`).join("")}</tbody>`;
+  $("#releaseList").innerHTML = rows
+    .map((w) => `
+      <div class="rel" data-id="${w.id}">
+        <img src="${imgOf(w)}" alt="">
+        <div>
+          <span class="type ${esc(w.type)}">${esc(w.type)}</span>
+          <h4>${esc(w.title)}</h4>
+          <p>${w.year} · ${esc(w.desc)}</p>
+          ${w.price ? `<div class="price">${esc(w.price)}</div>` : ""}
+        </div>
+      </div>`)
+    .join("");
 }
 
 function renderEvents() {
   $("#timeline").innerHTML = EVENTS
-    .map((e) => `<li><time>${e.date}</time><h4>${esc(e.name)} <small>· 부스 ${esc(e.booth)}</small></h4><div>${esc(e.note)}</div></li>`)
+    .map((e) => `<li><time>${e.date}</time><h4>${esc(e.name)}<span class="booth">${esc(e.booth)}</span></h4><div>${esc(e.note)}</div></li>`)
     .join("");
 }
 
@@ -96,7 +102,7 @@ function openLightbox(i) {
   $("#lbImg").src = imgOf(w);
   $("#lbCap").innerHTML = `
     <strong>${esc(w.title)}</strong> · ${esc(w.type)} · ${w.year}<br>
-    ${w.tags.map((t) => "#" + esc(t)).join(" ")}${w.desc ? "<br>" + esc(w.desc) : ""}
+    <span class="tg">${w.tags.map((t) => "#" + esc(t)).join(" ")}</span>${w.desc ? "<br>" + esc(w.desc) : ""}
     ${isAdded ? `<br><button data-del="${w.id}">이 작품 삭제</button>` : ""}`;
   $("#lightbox").hidden = false;
 }
@@ -130,8 +136,8 @@ $("#grid").addEventListener("click", (e) => {
   openLightbox(Number(tile.dataset.i));
 });
 
-$("#releaseTable").addEventListener("click", (e) => {
-  const tr = e.target.closest("tr[data-id]");
+$("#releaseList").addEventListener("click", (e) => {
+  const tr = e.target.closest(".rel");
   if (!tr) return;
   state.visible = allWorks();
   openLightbox(state.visible.findIndex((w) => w.id === tr.dataset.id));

@@ -3,31 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>작가 아카이브</title>
+<title>작가 아틀리에 · アトリエ</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="topbar">
-  <a href="../" class="home">← 허브</a>
-  <input id="search" type="search" placeholder="작품 검색">
-  <button id="addBtn" class="primary">+ 작품 추가</button>
+  <a href="../index.html" class="logo">아틀리에<small>アトリエ</small></a>
+  <input id="search" type="search" placeholder="작품, 태그 검색">
+  <button id="addBtn" class="add">＋ 작품 추가</button>
 </header>
 
+<section class="cover" id="cover"></section>
 <section class="profile" id="profile"></section>
 
 <nav class="tabs">
-  <button data-tab="gallery" class="active">갤러리</button>
-  <button data-tab="releases">작품 목록</button>
-  <button data-tab="events">행사 이력</button>
+  <button data-tab="gallery" class="active">갤러리<small>ギャラリー</small></button>
+  <button data-tab="releases">신간·굿즈<small>頒布物</small></button>
+  <button data-tab="events">행사 이력<small>イベント</small></button>
 </nav>
 
 <main>
   <section id="tab-gallery">
     <div class="chips" id="chips"></div>
     <div class="masonry" id="grid"></div>
-    <p class="empty" id="empty" hidden>조건에 맞는 작품이 없음.</p>
+    <p class="empty" id="empty" hidden>조건에 맞는 작품이 없음 (´・ω・`)</p>
   </section>
-  <section id="tab-releases" hidden><table class="list" id="releaseTable"></table></section>
+  <section id="tab-releases" hidden><div class="releases" id="releaseList"></div></section>
   <section id="tab-events" hidden><ol class="timeline" id="timeline"></ol></section>
 </main>
 
@@ -43,14 +45,16 @@
 
 <dialog id="addDialog">
   <form method="dialog" id="addForm">
-    <h3>작품 추가</h3>
+    <h3>작품 추가 <small>新規投稿</small></h3>
     <label>제목<input name="title" required></label>
-    <label>분류
-      <select name="type"><option>일러스트</option><option>동인지</option><option>굿즈</option></select>
-    </label>
-    <label>연도<input name="year" type="number" value="2026"></label>
+    <div class="two">
+      <label>분류
+        <select name="type"><option>일러스트</option><option>동인지</option><option>굿즈</option></select>
+      </label>
+      <label>연도<input name="year" type="number" value="2026"></label>
+    </div>
     <label>태그 (쉼표로 구분)<input name="tags" placeholder="판타지, 풍경"></label>
-    <label>이미지 URL (선택)<input name="image" type="url"></label>
+    <label>이미지 URL<input name="image" type="url"></label>
     <label>설명<textarea name="desc" rows="2"></textarea></label>
     <div class="row">
       <button value="cancel" formnovalidate>취소</button>

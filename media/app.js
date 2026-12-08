@@ -1,29 +1,16 @@
 const USER_KEY = "media.user";
 const ADDED_KEY = "media.addedTitles";
+const HERO_IDS = ["frieren", "bocchi", "kusuriya", "meshi", "chihiro", "oshi"];
 const $ = (sel) => document.querySelector(sel);
 
 const esc = (s = "") => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-function hash(str) {
-  let h = 0;
-  for (const ch of str) h = (h * 31 + ch.charCodeAt(0)) | 0;
-  return Math.abs(h);
-}
-
-// 포스터 이미지가 없을 때 쓰는 SVG 플레이스홀더
-function placeholder(seed, w, h, label) {
-  const hue = hash(seed) % 360;
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}">
-    <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="hsl(${hue},55%,62%)"/><stop offset="1" stop-color="hsl(${(hue + 40) % 360},60%,22%)"/>
-    </linearGradient></defs>
-    <rect width="100%" height="100%" fill="url(#g)"/>
-    <text x="24" y="${h - 40}" fill="#fff" font-size="${Math.round(w / 11)}" font-weight="700" font-family="sans-serif">${esc(label)}</text>
-  </svg>`;
+// 사용자가 포스터 없이 추가한 작품에만 쓰는 대체 이미지
+function fallbackPoster(t) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="450"><rect width="100%" height="100%" fill="#ece8ff"/><text x="50%" y="50%" fill="#8f7cff" font-size="22" font-weight="700" font-family="sans-serif" text-anchor="middle">${esc(t.title)}</text></svg>`;
   return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
 }
-const posterOf = (t) => t.poster || placeholder(t.id, 300, 450, t.title);
-const backdropOf = (t) => t.backdrop || t.poster || placeholder(t.id + "bg", 1200, 400, "");
+const posterOf = (t) => t.poster || fallbackPoster(t);
 
 // --- 저장소 ---
 const load = (key, fallback) => JSON.parse(localStorage.getItem(key) || JSON.stringify(fallback));
@@ -33,8 +20,10 @@ const loadAdded = () => load(ADDED_KEY, []);
 
 const allTitles = () => [...loadAdded(), ...TITLES];
 const byId = (id) => allTitles().find((t) => t.id === id);
+const stars5 = (score) => (score / 20).toFixed(1); // AniList 100점 → 5점
 
-const state = { view: "home", genre: "전체", sort: "avg", query: "" };
+const state = { view: "home", genre: "전체", sort: "score", query: "", hero: 0 };
+let heroTimer;
 
 function toast(msg) {
   const el = document.createElement("div");
@@ -47,24 +36,28 @@ function toast(msg) {
 // --- 카드 / 레일 ---
 function card(t, rank) {
   const mine = user.ratings[t.id];
+  const score = mine
+    ? `<span class="score mine">내 ★${mine.toFixed(1)}</span>`
+    : t.score ? `<span class="score">★${stars5(t.score)}</span>` : "";
   return `
     <div class="card" data-id="${t.id}">
-      <div class="poster">
-        <img src="${posterOf(t)}" alt="" loading="lazy">
-        ${rank ? `<div class="rank">${rank}</div>` : ""}
-        ${user.wish[t.id] ? `<div class="badge">보고싶어요</div>` : ""}
+      <div class="poster" style="${t.color ? `--c:${t.color}` : ""}">
+        <img src="${posterOf(t)}" alt="${esc(t.title)}" loading="lazy" referrerpolicy="no-referrer">
+        <span class="sticker ${t.type}">${t.type}</span>
+        ${user.wish[t.id] ? `<span class="heart">♥</span>` : ""}
+        ${rank ? `<span class="rank">${rank}</span>` : ""}
       </div>
       <h3>${esc(t.title)}</h3>
-      <div class="info">${t.year} · ${esc(t.country || "")}</div>
-      <div class="avg ${mine ? "mine" : ""}">${mine ? `내 평가 ★ ${mine.toFixed(1)}` : `평균 ★${(t.avg || 0).toFixed(1)}`}</div>
+      <div class="native">${esc(t.native || "")}</div>
+      <div class="meta">${score}<span>${t.year}</span><span>${esc(t.studio || t.country || "")}</span></div>
     </div>`;
 }
 
-function rail(title, list, ranked = false) {
+function section(title, jp, list, ranked = false) {
   if (!list.length) return "";
   return `
     <section class="section">
-      <h2>${esc(title)}</h2>
+      <div class="sec-head"><h2>${esc(title)}</h2><span class="jp">${jp}</span></div>
       <div class="rail-wrap">
         <button class="arrow l" aria-label="이전">‹</button>
         <div class="rail">${list.map((t, i) => card(t, ranked && i + 1)).join("")}</div>
@@ -73,42 +66,72 @@ function rail(title, list, ranked = false) {
     </section>`;
 }
 
-// --- 화면별 렌더 ---
+// --- 홈 ---
+function heroHTML() {
+  const items = HERO_IDS.map(byId).filter((t) => t && t.banner);
+  return `
+    <section class="hero" id="hero">
+      ${items.map((t, i) => `
+        <div class="slide ${i === state.hero ? "on" : ""}" data-id="${t.id}" style="background-image:url('${t.banner}')">
+        </div>`).join("")}
+      <div class="txt" id="heroTxt"></div>
+      <div class="dots">${items.map((_, i) => `<button data-dot="${i}" class="${i === state.hero ? "on" : ""}"></button>`).join("")}</div>
+    </section>`;
+}
+
+function showHero(i) {
+  const slides = document.querySelectorAll("#hero .slide");
+  if (!slides.length) return;
+  state.hero = (i + slides.length) % slides.length;
+  slides.forEach((s, k) => s.classList.toggle("on", k === state.hero));
+  document.querySelectorAll("#hero .dots button").forEach((d, k) => d.classList.toggle("on", k === state.hero));
+  const t = byId(slides[state.hero].dataset.id);
+  $("#heroTxt").innerHTML = `
+    <span class="tagline">PICK UP ✦ 今日のおすすめ</span>
+    <div class="jp">${esc(t.native)}</div>
+    <h2>${esc(t.title)}</h2>
+    <p>${esc(t.synopsis)}</p>`;
+}
+
 function renderHome() {
   const all = allTitles();
-  const top = [...all].sort((a, b) => b.avg - a.avg).slice(0, 10);
-  const popular = [...all].sort((a, b) => b.count - a.count).slice(0, 10);
-  const latest = [...all].sort((a, b) => b.year - a.year);
-  const anime = all.filter((t) => t.type === "애니메이션");
-  const wish = all.filter((t) => user.wish[t.id]);
+  const anime = all.filter((t) => t.type !== "실사");
   return (
-    rail("평균 별점이 높은 작품", top, true) +
-    rail("많이 평가된 작품", popular, true) +
-    rail("내가 보고싶어요 한 작품", wish) +
-    rail("최신 작품", latest) +
-    rail("애니메이션 모음", anime)
+    heroHTML() +
+    section("AniList 평점 TOP 10", "ランキング", [...anime].sort((a, b) => b.score - a.score).slice(0, 10), true) +
+    section("가장 많이 본 작품", "人気作品", [...anime].sort((a, b) => b.members - a.members).slice(0, 12)) +
+    section("내가 찜한 작품", "お気に入り", all.filter((t) => user.wish[t.id])) +
+    section("최근 2년 신작", "新作アニメ", anime.filter((t) => t.year >= 2023).sort((a, b) => b.year - a.year)) +
+    section("극장판 명작선", "劇場版", anime.filter((t) => t.type === "극장판").sort((a, b) => b.score - a.score)) +
+    section("실사 영화", "実写映画", all.filter((t) => t.type === "실사"))
   );
 }
 
+// --- 목록 화면 ---
 function sortList(list) {
-  const fn = { avg: (a, b) => b.avg - a.avg, count: (a, b) => b.count - a.count, year: (a, b) => b.year - a.year, title: (a, b) => a.title.localeCompare(b.title, "ko") };
+  const fn = {
+    score: (a, b) => (b.score || 0) - (a.score || 0),
+    members: (a, b) => (b.members || 0) - (a.members || 0),
+    year: (a, b) => b.year - a.year,
+    title: (a, b) => a.title.localeCompare(b.title, "ko")
+  };
   return [...list].sort(fn[state.sort]);
 }
 
-function renderGridView(list, heading) {
+function renderGridView(list, heading, jp) {
   const genres = ["전체", ...new Set(list.flatMap((t) => t.genres))];
   const filtered = state.genre === "전체" ? list : list.filter((t) => t.genres.includes(state.genre));
   return `
     <section class="section">
-      <h2>${esc(heading)} <small style="color:#999;font-weight:400">${filtered.length}</small></h2>
+      <div class="sec-head"><h2>${esc(heading)}</h2><span class="jp">${jp}</span><span class="count">${filtered.length}편</span></div>
       <div class="toolbar">
         ${genres.map((g) => `<button class="chip ${g === state.genre ? "active" : ""}" data-genre="${esc(g)}">${esc(g)}</button>`).join("")}
         <select id="sort">
-          <option value="avg">평균 별점순</option><option value="count">평가 많은순</option>
-          <option value="year">최신순</option><option value="title">제목순</option>
+          <option value="score">평점순</option><option value="members">인기순</option>
+          <option value="year">최신순</option><option value="title">가나다순</option>
         </select>
       </div>
-      ${filtered.length ? `<div class="grid">${sortList(filtered).map((t) => card(t)).join("")}</div>` : `<p class="empty">작품이 없음.</p>`}
+      ${filtered.length ? `<div class="grid">${sortList(filtered).map((t) => card(t)).join("")}</div>` : `<p class="empty">해당하는 작품이 없음 (´・ω・\`)</p>`}
     </section>`;
 }
 
@@ -119,45 +142,49 @@ function renderMine() {
   const mean = scores.length ? (scores.reduce((a, b) => a + b, 0) / scores.length).toFixed(1) : "-";
   const wish = all.filter((t) => user.wish[t.id]);
   const watching = all.filter((t) => user.watching[t.id]);
+  const empty = !rated.length && !wish.length && !watching.length;
   return `
     <div class="stats">
       <div><b>${rated.length}</b><span>평가한 작품</span></div>
       <div><b>${mean}</b><span>내 평균 별점</span></div>
-      <div><b>${wish.length}</b><span>보고싶어요</span></div>
-      <div><b>${Object.values(user.comments).filter(Boolean).length}</b><span>코멘트</span></div>
+      <div><b>${wish.length}</b><span>찜한 작품</span></div>
+      <div><b>${watching.length}</b><span>보는 중</span></div>
     </div>
-    ${rail("평가한 작품", rated)}
-    ${rail("보는 중", watching)}
-    ${rail("보고싶어요", wish)}
-    ${!rated.length && !wish.length && !watching.length ? `<p class="empty">아직 평가한 작품이 없음. 작품을 눌러 별점을 남겨보셈.</p>` : ""}`;
+    ${section("내가 평가한 작품", "評価済み", rated)}
+    ${section("보는 중", "視聴中", watching)}
+    ${section("찜한 작품", "お気に入り", wish)}
+    ${empty ? `<p class="empty">아직 기록이 없음. 작품을 눌러 별점을 남겨보셈 (๑•̀ㅂ•́)و✧</p>` : ""}`;
 }
 
+const VIEW_JP = { TV: "TVアニメ", 극장판: "劇場版", 실사: "実写映画" };
+const VIEW_NAME = { TV: "TV 애니메이션", 극장판: "극장판 애니메이션", 실사: "실사 영화" };
+
 function render() {
+  clearInterval(heroTimer);
   const main = $("#main");
   const q = state.query.trim().toLowerCase();
   if (q) {
-    const hits = allTitles().filter((t) => [t.title, t.director, ...(t.cast || []), ...t.genres].join(" ").toLowerCase().includes(q));
-    main.innerHTML = renderGridView(hits, `"${state.query}" 검색 결과`);
-  } else if (state.view === "home") main.innerHTML = renderHome();
-  else if (state.view === "mine") main.innerHTML = renderMine();
-  else main.innerHTML = renderGridView(allTitles().filter((t) => t.type === state.view), state.view);
+    const hits = allTitles().filter((t) => [t.title, t.native, t.studio, t.director, ...t.genres].join(" ").toLowerCase().includes(q));
+    main.innerHTML = renderGridView(hits, `"${state.query}" 검색 결과`, "検索");
+  } else if (state.view === "home") {
+    main.innerHTML = renderHome();
+    showHero(state.hero);
+    heroTimer = setInterval(() => showHero(state.hero + 1), 6000);
+  } else if (state.view === "mine") main.innerHTML = renderMine();
+  else main.innerHTML = renderGridView(allTitles().filter((t) => t.type === state.view), VIEW_NAME[state.view], VIEW_JP[state.view]);
 
   const sort = $("#sort");
   if (sort) sort.value = state.sort;
-  document.querySelectorAll("[data-view]").forEach((b) => b.classList.toggle("active", !q && b.dataset.view === state.view));
+  document.querySelectorAll("#nav button").forEach((b) => b.classList.toggle("active", !q && b.dataset.view === state.view));
 }
 
 // --- 상세 모달 ---
 function starsHTML(value) {
-  return [0, 1, 2, 3, 4]
-    .map((i) => `<span data-i="${i}" style="--fill:${Math.max(0, Math.min(1, value - i)) * 100}%">★</span>`)
-    .join("");
+  return [0, 1, 2, 3, 4].map((i) => `<span data-i="${i}" style="--fill:${Math.max(0, Math.min(1, value - i)) * 100}%">★</span>`).join("");
 }
-
 function paintStars(el, value) {
   el.querySelectorAll("span").forEach((s, i) => s.style.setProperty("--fill", Math.max(0, Math.min(1, value - i)) * 100 + "%"));
 }
-
 // 별 하나의 왼쪽 절반이면 .5점, 오른쪽이면 1점
 function starValue(e) {
   const s = e.target.closest(".stars span");
@@ -171,39 +198,45 @@ function openDetail(id) {
   if (!t) return;
   const mine = user.ratings[id] || 0;
   const isAdded = loadAdded().some((a) => a.id === id);
+  const bg = t.banner || posterOf(t);
   const m = $("#detail");
   m.dataset.id = id;
   m.innerHTML = `
     <div class="sheet">
       <button class="close" aria-label="닫기">✕</button>
-      <div class="backdrop" style="background-image:url('${backdropOf(t)}')">
-        <div class="head">
-          <h1>${esc(t.title)}</h1>
-          <div>${t.year} · ${esc(t.type)} · ${esc(t.genres.join("/"))} · ${esc(t.country || "")}</div>
-        </div>
+      <div class="backdrop-wrap">
+        <div class="backdrop ${t.banner ? "" : "blur"}" style="background-image:url('${bg}')"></div>
+        <div class="head"><div class="jp">${esc(t.native || "")}</div><h1>${esc(t.title)}</h1></div>
       </div>
       <div class="body">
-        <div class="poster"><img src="${posterOf(t)}" alt=""></div>
+        <div class="poster" style="${t.color ? `--c:${t.color}` : ""}"><img src="${posterOf(t)}" alt="" referrerpolicy="no-referrer"></div>
         <div class="content">
-          <div class="rate-row">
-            <div><small id="rateLabel">${mine ? "내 평가" : "평가하기"}</small><div class="stars" id="stars">${starsHTML(mine)}</div></div>
-            <div><small>평균 별점 (${(t.count || 0).toLocaleString()}명)</small><div class="avg-big">★ ${(t.avg || 0).toFixed(1)}</div></div>
+          <div class="tags">
+            <span class="hot">${esc(t.type)}</span>
+            ${t.season ? `<span class="hot">${esc(t.season)}</span>` : `<span class="hot">${t.year}</span>`}
+            ${t.genres.map((g) => `<span>${esc(g)}</span>`).join("")}
+          </div>
+          <div class="rate-box">
+            <div><small id="rateLabel">${mine ? `내 평가 ${mine.toFixed(1)}` : "평가하기"}</small><div class="stars" id="stars">${starsHTML(mine)}</div></div>
+            ${t.score ? `<div><small>AniList 평균 (${t.members.toLocaleString()}명)</small><div class="big">★ ${stars5(t.score)}</div></div>` : ""}
             <div class="act">
-              <button data-toggle="wish" class="${user.wish[id] ? "on" : ""}">＋ 보고싶어요</button>
-              <button data-toggle="watching" class="${user.watching[id] ? "on" : ""}">◉ 보는중</button>
+              <button data-toggle="wish" class="${user.wish[id] ? "on" : ""}">♥ 찜</button>
+              <button data-toggle="watching" class="${user.watching[id] ? "on" : ""}">▶ 보는 중</button>
             </div>
           </div>
-          <h4>기본 정보</h4>
+          <h4>작품 정보</h4>
           <dl class="meta-list">
-            <dt>감독</dt><dd>${esc(t.director || "-")}</dd>
-            <dt>출연</dt><dd>${esc((t.cast || []).join(", ") || "-")}</dd>
+            ${t.studio ? `<dt>스튜디오</dt><dd>${esc(t.studio)}</dd>` : ""}
+            ${t.director ? `<dt>감독</dt><dd>${esc(t.director)}</dd>` : ""}
             <dt>분량</dt><dd>${esc(t.runtime || "-")}</dd>
+            <dt>제작 국가</dt><dd>${esc(t.country || "-")}</dd>
+            ${t.anilist ? `<dt>외부 링크</dt><dd><a href="https://anilist.co/anime/${t.anilist}" target="_blank" rel="noopener">AniList ↗</a></dd>` : ""}
           </dl>
           <h4>줄거리</h4>
           <p>${esc(t.synopsis || "줄거리 정보 없음.")}</p>
-          <h4>내 코멘트</h4>
+          <h4>내 감상 메모</h4>
           <div class="comment">
-            <textarea id="comment" rows="3" placeholder="이 작품에 대한 생각을 자유롭게 남겨보셈.">${esc(user.comments[id] || "")}</textarea>
+            <textarea id="comment" rows="3" placeholder="최애 캐릭터, 명장면, 한줄평 등 자유롭게.">${esc(user.comments[id] || "")}</textarea>
             <div class="row"><button class="primary" id="saveComment">저장</button></div>
           </div>
           ${isAdded ? `<button class="del" id="delTitle">이 작품 삭제</button>` : ""}
@@ -242,8 +275,8 @@ detail.addEventListener("click", (e) => {
   }
   const toggle = e.target.dataset.toggle;
   if (toggle) {
-    user[toggle][id] = !user[toggle][id];
-    if (!user[toggle][id]) delete user[toggle][id];
+    if (user[toggle][id]) delete user[toggle][id];
+    else user[toggle][id] = true;
     saveUser();
     e.target.classList.toggle("on", !!user[toggle][id]);
     return;
@@ -251,7 +284,7 @@ detail.addEventListener("click", (e) => {
   if (e.target.id === "saveComment") {
     user.comments[id] = $("#comment").value.trim();
     saveUser();
-    toast("코멘트 저장됨");
+    toast("감상 메모 저장됨");
     return;
   }
   if (e.target.id === "delTitle") {
@@ -259,7 +292,7 @@ detail.addEventListener("click", (e) => {
     closeDetail();
     return;
   }
-  if (e.target.classList.contains("close") || e.target === detail) closeDetail();
+  if (e.target.closest(".close") || e.target === detail) closeDetail();
 });
 
 document.addEventListener("keydown", (e) => {
@@ -268,6 +301,13 @@ document.addEventListener("keydown", (e) => {
 
 // --- 메인 영역 이벤트 ---
 $("#main").addEventListener("click", (e) => {
+  const dot = e.target.dataset.dot;
+  if (dot !== undefined) {
+    e.stopPropagation();
+    return showHero(Number(dot));
+  }
+  const slide = e.target.closest("#hero");
+  if (slide) return openDetail(document.querySelectorAll("#hero .slide")[state.hero].dataset.id);
   const c = e.target.closest(".card");
   if (c) return openDetail(c.dataset.id);
   const arrow = e.target.closest(".arrow");
@@ -288,7 +328,7 @@ $("#main").addEventListener("change", (e) => {
   }
 });
 
-document.querySelector(".topbar").addEventListener("click", (e) => {
+$("#nav").addEventListener("click", (e) => {
   const view = e.target.dataset.view;
   if (!view) return;
   state.view = view;
@@ -312,17 +352,21 @@ $("#addDialog").addEventListener("close", () => {
   const t = {
     id: "u" + Date.now(),
     title: fd.get("title"),
+    native: fd.get("native"),
     type: fd.get("type"),
     year: Number(fd.get("year")) || new Date().getFullYear(),
-    country: fd.get("country"),
+    season: "",
+    country: "",
+    studio: fd.get("studio"),
+    director: "",
     runtime: fd.get("runtime"),
     genres: fd.get("genres").split(",").map((g) => g.trim()).filter(Boolean),
-    director: fd.get("director"),
     poster: fd.get("poster"),
+    banner: fd.get("banner"),
     synopsis: fd.get("synopsis"),
-    cast: [],
-    avg: 0,
-    count: 0
+    score: null,
+    members: null,
+    color: ""
   };
   localStorage.setItem(ADDED_KEY, JSON.stringify([t, ...loadAdded()]));
   $("#addForm").reset();

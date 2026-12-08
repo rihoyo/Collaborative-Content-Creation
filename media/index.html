@@ -3,21 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>영상 아카이브</title>
+<title>덕질도감 · オタク図鑑</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="topbar">
-  <a href="../" class="logo">MEDIA<span>·</span>ARCHIVE</a>
+  <a href="../index.html" class="logo">덕질도감<small>オタク図鑑</small></a>
   <nav id="nav">
     <button data-view="home" class="active">홈</button>
-    <button data-view="영화">영화</button>
-    <button data-view="애니메이션">애니</button>
-    <button data-view="시리즈">시리즈</button>
+    <button data-view="TV">TV 애니</button>
+    <button data-view="극장판">극장판</button>
+    <button data-view="실사">실사 영화</button>
+    <button data-view="mine">내 보관함</button>
   </nav>
-  <input id="search" type="search" placeholder="작품 제목, 감독, 배우 검색">
-  <button id="addBtn" class="ghost">+ 작품 추가</button>
-  <button data-view="mine" class="mine">내 보관함</button>
+  <input id="search" type="search" placeholder="제목, 원제, 스튜디오 검색">
+  <button id="addBtn" class="add">＋ 추가</button>
 </header>
 
 <main id="main"></main>
@@ -26,19 +27,20 @@
 
 <dialog id="addDialog">
   <form method="dialog" id="addForm">
-    <h3>작품 추가</h3>
+    <h3>작품 추가 <small>新規登録</small></h3>
     <label>제목<input name="title" required></label>
+    <label>원제<input name="native" placeholder="葬送のフリーレン"></label>
     <div class="two">
-      <label>분류<select name="type"><option>영화</option><option>애니메이션</option><option>시리즈</option></select></label>
+      <label>분류<select name="type"><option>TV</option><option>극장판</option><option>실사</option></select></label>
       <label>연도<input name="year" type="number" value="2026"></label>
     </div>
     <div class="two">
-      <label>국가<input name="country"></label>
-      <label>러닝타임/회차<input name="runtime"></label>
+      <label>스튜디오/감독<input name="studio"></label>
+      <label>화수/러닝타임<input name="runtime"></label>
     </div>
-    <label>장르 (쉼표 구분)<input name="genres" placeholder="SF, 드라마"></label>
-    <label>감독<input name="director"></label>
-    <label>포스터 이미지 URL (선택)<input name="poster" type="url"></label>
+    <label>장르 (쉼표 구분)<input name="genres" placeholder="판타지, 모험"></label>
+    <label>포스터 이미지 URL<input name="poster" type="url"></label>
+    <label>배너 이미지 URL (선택)<input name="banner" type="url"></label>
     <label>줄거리<textarea name="synopsis" rows="3"></textarea></label>
     <div class="row">
       <button value="cancel" formnovalidate>취소</button>

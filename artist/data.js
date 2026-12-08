@@ -3,7 +3,8 @@
 const ARTIST = {
   name: "샘플 작가",
   handle: "@sample_artist",
-  avatar: "",
+  avatar: "",   // 프로필 이미지 URL
+  cover: "",    // 상단 커버 이미지 URL
   bio: "판타지 일러스트와 단편 만화를 그리는 동인 작가. 주로 수채 느낌의 색감과 여행 테마를 다룸.",
   tags: ["판타지", "수채풍", "단편만화", "여행"],
   links: [
