@@ -13,12 +13,17 @@ const load = (key, fallback) => JSON.parse(localStorage.getItem(key) || JSON.str
 const save = (key, value) => localStorage.setItem(key, JSON.stringify(value));
 
 const addedArtists = () => load(ARTIST_KEY, []);
-const allArtists = () => [...ARTISTS, ...addedArtists()];
+function allArtists() {
+  const edits = load(EDIT_KEY, {});
+  const works = load(WORK_KEY, {});
+  const links = load(LINK_KEY, {});
+  return [...ARTISTS, ...addedArtists()].map(a =>
+    mergeArtist(a, edits[a.id] || {}, works[a.id] || [], links[a.id] || []));
+}
 const findArtist = (id) => allArtists().find((a) => a.id === id);
-const worksOf = (a) => [...(load(WORK_KEY, {})[a.id] || []).map((w) => ({ ...w, mine: true })), ...(a.works || [])];
+const worksOf = (a) => a.works;
+const featuredWork = (a) => a.works?.find((w) => w.featured);
 
-const addedLinks = (id) => load(LINK_KEY, {})[id] || [];
-const linksOf = (a) => [...(a.links || []), ...addedLinks(a.id)];
 const updatesOf = (a) => [...(load(UPDATE_KEY, {})[a.id] || []).map((u) => ({ ...u, mine: true })), ...(a.updates || [])].sort(byNewest);
 const saveFor = (key, id, value) => save(key, { ...load(key, {}), [id]: value });
 
@@ -65,16 +70,18 @@ function renderHome() {
 }
 
 function artistCard(a) {
+  const featured = featuredWork(a);
+  const thumb = a.thumb || featured?.cover;
   const color = a.works?.[0]?.color;
   return `
-    <a class="a-card" href="#/${encodeURIComponent(a.id)}" style="${color ? `--c:${color}` : ""}">
-      <div class="a-thumb">${a.thumb ? `<img src="${esc(a.thumb)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="artist-mark">${esc(a.native?.split(" · ")[0] || a.name)}</span>`}</div>
-      ${a.r18 ? `<span class="a-r18">R18</span>` : ""}
+    <a class="a-card${featured ? " has-feature" : ""}" href="#/${encodeURIComponent(a.id)}" style="${color ? `--c:${color}` : ""}">
+      ${thumb ? `<div class="a-thumb"><img src="${esc(thumb)}" alt="${esc(featured?.title || a.name)}" loading="lazy" referrerpolicy="no-referrer"></div>` : ""}
       <span class="a-count">작품 ${worksOf(a).length}</span>
       <div class="a-body">
         ${a.avatar ? `<img class="a-avatar" src="${esc(a.avatar)}" alt="" referrerpolicy="no-referrer">` : ""}
         <h3>${esc(a.name)}</h3>
         <div class="native">${esc(a.native || "")}</div>
+        ${featured ? `<div class="a-feature"><b>대표작</b><span>${esc(featured.romaji || featured.title)}</span></div>` : ""}
         ${updateBadge(updateStats(updatesOf(a)))}
         <div class="tags">${(a.tags || []).slice(0, 3).map((t) => `<span class="tag">#${esc(t)}</span>`).join("")}</div>
       </div>
@@ -87,6 +94,7 @@ function renderGate() {
 }
 
 function renderArtist(a) {
+  const featured = featuredWork(a);
   const works = worksOf(a);
   const types = [...new Set(works.map((w) => w.type))];
   if (!["전체", ...types].includes(state.filter)) state.filter = "전체";
@@ -101,13 +109,19 @@ function renderArtist(a) {
   const anime = works.filter((w) => w.medium === "ANIME").length;
   const best = Math.max(0, ...works.map((w) => w.score || 0));
   const isAdded = addedArtists().some((x) => x.id === a.id);
-  const links = [
-    ...(a.anilist ? [{ label: "AniList", url: a.anilist }] : []),
-    ...linksOf(a)
-  ];
+  const links = a.links;
 
   $("#main").innerHTML = `
-    <div class="cover" ${a.cover || a.thumb ? `style="background-image:url('${esc(a.cover || a.thumb)}')"` : ""}></div>
+    ${featured ? `
+      <button class="feature-banner" id="openFeatured">
+        ${a.cover || featured.cover ? `<img src="${esc(a.cover || featured.cover)}" alt="${esc(featured.title)}" referrerpolicy="no-referrer">` : ""}
+        <span><b>대표작 · ${esc(featured.year || featured.type)}</b>
+          <strong>${esc(featured.romaji || featured.title)}</strong>
+          ${featured.romaji ? `<small>${esc(featured.title)}</small>` : ""}
+          <em>작품 정보 보기 →</em>
+        </span>
+      </button>` : `
+      <div class="cover">${a.cover || a.thumb ? `<img src="${esc(a.cover || a.thumb)}" alt="" referrerpolicy="no-referrer">` : ""}</div>`}
     <section class="profile">
       ${a.avatar || a.thumb ? `<img class="avatar" src="${esc(a.avatar || a.thumb)}" alt="" referrerpolicy="no-referrer">` : ""}
       <div class="who">
@@ -118,12 +132,14 @@ function renderArtist(a) {
       </div>
       <div class="links">
         ${links.map((l, i) => `<a class="${i === 0 ? "main" : ""}" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("")}
-        <button id="editLinks">✎ 활동처</button>
+        <button id="editArtist">✎ 작가 수정</button>
+        <button id="refreshArtist">사이트에서 최신화</button>
         <button id="addWork">＋ 작품 추가</button>
         ${isAdded ? `<button id="delArtist">작가 삭제</button>` : ""}
       </div>
     </section>
 
+    ${a.syncedAt ? `<p class="hint">최근 반영 · ${esc(new Date(a.syncedAt).toLocaleString("ko-KR"))}</p>` : ""}
     <div class="stat-row">
       <div><b>${works.length}</b><span>전체 작품</span></div>
       ${manga ? `<div><b>${manga}</b><span>만화·소설</span></div>` : ""}
@@ -146,22 +162,25 @@ function tile(w, i) {
   const cls = w.mine ? "mine" : w.medium === "ANIME" ? "anime" : "";
   return `
     <div class="tile" data-i="${i}">
-      <div class="img" style="${w.color ? `--c:${w.color}` : ""}">
-        ${w.cover ? `<img src="${esc(w.cover)}" alt="${esc(w.title)}" loading="lazy" referrerpolicy="no-referrer">` : `<div class="work-mark" aria-hidden="true">▶</div>`}
-        <span class="sticker ${cls}">${esc(w.type)}</span>
-      </div>
+      ${w.cover ? `<div class="img" style="${w.color ? `--c:${w.color}` : ""}">
+        <img src="${esc(w.cover)}" alt="${esc(w.title)}" loading="lazy" referrerpolicy="no-referrer">
+        <span class="sticker ${cls}">${w.featured ? "대표작 · " : ""}${esc(w.type)}</span>
+      </div>` : `<span class="tag">${w.featured ? "대표작 · " : ""}${esc(w.type)}</span>`}
       <h4>${esc(w.title)}</h4>
+      ${!w.cover && w.type === "동인 영상" ? '<button type="button" class="choose-frame">영상에서 썸네일 선택</button>' : ""}
       ${w.note ? `<div class="sub">${esc(w.note)}</div>` : ""}
       <div class="sub">${w.year || ""}${w.roles?.length ? " · " + esc(w.roles.join(", ")) : ""}${w.score ? ` · <b>★${(w.score / 20).toFixed(1)}</b>` : ""}</div>
     </div>`;
 }
 
 // --- 라이트박스 ---
-function openLightbox(i) {
-  const n = state.visible.length;
+function openLightbox(i, works = state.visible) {
+  const n = works.length;
   if (!n) return;
   state.lb = (i + n) % n;
-  const w = state.visible[state.lb];
+  state.gallery = works;
+  const w = works[state.lb];
+  for (const nav of document.querySelectorAll(".lb-nav")) nav.hidden = n === 1;
   $("#lbImg").hidden = !w.cover;
   if (w.cover) $("#lbImg").src = w.cover;
   else $("#lbImg").removeAttribute("src");
@@ -170,12 +189,15 @@ function openLightbox(i) {
     <h3>${esc(w.title)}</h3>
     <dl>
       <dt>분류</dt><dd>${esc(w.type)}</dd>
+      ${w.frameAt != null && w.cover ? `<dt>썸네일</dt><dd>영상 ${frameTime(w.frameAt)}</dd>` : ""}
       ${w.note ? `<dt>게시 정보</dt><dd>${esc(w.note)}</dd>` : ""}
       ${w.year ? `<dt>연도</dt><dd>${w.year}</dd>` : ""}
       ${w.roles?.length ? `<dt>역할</dt><dd>${esc(w.roles.join(", "))}</dd>` : ""}
       ${w.score ? `<dt>평점</dt><dd>★ ${(w.score / 20).toFixed(1)} <small>(AniList)</small></dd>` : ""}
     </dl>
     ${w.url ? `<a href="${esc(w.url)}" target="_blank" rel="noopener">상세 보기 ↗</a>` : ""}
+    ${w.coverSource ? `<a href="${esc(w.coverSource)}" target="_blank" rel="noopener">표지 출처 ↗</a>` : ""}
+    <button id="editWork" class="primary">✎ 작품 수정</button>
     ${w.mine ? `<button class="del" data-del="${esc(w.id)}">이 작품 삭제</button>` : ""}
     <div style="margin-top:14px;opacity:.6;font-size:13px">${state.lb + 1} / ${n}</div>`;
   $("#lightbox").hidden = false;
@@ -197,6 +219,7 @@ function render() {
 }
 
 window.addEventListener("hashchange", () => {
+  for (const dialog of document.querySelectorAll("dialog[open]")) dialog.close("cancel");
   state.query = "";
   state.filter = "전체";
   $("#search").value = "";
@@ -227,21 +250,30 @@ $("#main").addEventListener("click", (e) => {
     return render();
   }
   if (e.target.id === "openGate") return toggleAdult();
-  if (e.target.id === "editLinks") {
-    $("#linkForm").links.value = formatLinks(addedLinks(currentId()));
-    return $("#linkDialog").showModal();
+  if (e.target.closest("#openFeatured")) {
+    const work = featuredWork(findArtist(currentId()));
+    const index = state.visible.indexOf(work);
+    return index < 0 ? openLightbox(0, [work]) : openLightbox(index);
   }
+  if (e.target.id === "editArtist") return openArtistEditor(findArtist(currentId()));
+  if (e.target.id === "refreshArtist") return openSync(findArtist(currentId()));
   if (e.target.id === "addUpdate") {
     $("#updateForm").date.value = dateOf(todayDay());
     return $("#updateDialog").showModal();
   }
   const t = e.target.closest(".tile");
+  if (t && e.target.closest(".choose-frame")) {
+    openWorkEditor(state.visible[Number(t.dataset.i)]);
+    $("#framePicker").open = true;
+    $("#frameFile").focus();
+    return;
+  }
   if (t) return openLightbox(Number(t.dataset.i));
-  if (e.target.id === "addWork") return $("#workDialog").showModal();
+  if (e.target.id === "addWork") return openWorkEditor();
   if (e.target.id === "delArtist" && confirm("이 작가를 삭제할까요?")) {
     const id = currentId();
     save(ARTIST_KEY, addedArtists().filter((a) => a.id !== id));
-    for (const key of [WORK_KEY, LINK_KEY, UPDATE_KEY]) {
+    for (const key of [WORK_KEY, LINK_KEY, UPDATE_KEY, EDIT_KEY]) {
       const data = load(key, {});
       delete data[id];
       save(key, data);
@@ -251,55 +283,39 @@ $("#main").addEventListener("click", (e) => {
 });
 
 $("#lightbox").addEventListener("click", (e) => {
+  if (e.target.id === "editWork") {
+    closeLightbox();
+    return openWorkEditor(state.gallery[state.lb]);
+  }
   const del = e.target.dataset.del;
   if (del) {
-    const works = load(WORK_KEY, {});
+    if (!confirm("이 작품을 삭제할까요?")) return;
     const id = currentId();
-    works[id] = (works[id] || []).filter((w) => w.id !== del);
-    save(WORK_KEY, works);
+    saveFor(WORK_KEY, id, (load(WORK_KEY, {})[id] || []).filter(w => w.id !== del));
+    const edits = artistEdits(id);
+    if (edits.added) edits.added = edits.added.filter(w => w.id !== del);
+    if (edits.featured === del) delete edits.featured;
+    if (edits.works) delete edits.works[del];
+    saveFor(EDIT_KEY, id, edits);
     return render();
   }
-  if (e.target.classList.contains("prev")) openLightbox(state.lb - 1);
-  else if (e.target.classList.contains("next")) openLightbox(state.lb + 1);
+  if (e.target.classList.contains("prev")) openLightbox(state.lb - 1, state.gallery);
+  else if (e.target.classList.contains("next")) openLightbox(state.lb + 1, state.gallery);
   else if (e.target.classList.contains("lb-close") || e.target.id === "lightbox") closeLightbox();
 });
 
 document.addEventListener("keydown", (e) => {
   if ($("#lightbox").hidden) return;
   if (e.key === "Escape") closeLightbox();
-  if (e.key === "ArrowLeft") openLightbox(state.lb - 1);
-  if (e.key === "ArrowRight") openLightbox(state.lb + 1);
+  if (e.key === "ArrowLeft") openLightbox(state.lb - 1, state.gallery);
+  if (e.key === "ArrowRight") openLightbox(state.lb + 1, state.gallery);
 });
 
 // --- 추가 폼 ---
 $("#adultBtn").addEventListener("click", toggleAdult);
-$("#addBtn").addEventListener("click", () => $("#artistDialog").showModal());
-$("#artistDialog").addEventListener("close", () => {
-  if ($("#artistDialog").returnValue !== "ok") return;
-  const fd = new FormData($("#artistForm"));
-  const artist = {
-    id: "u" + Date.now(),
-    name: fd.get("name"),
-    native: fd.get("native"),
-    thumb: fd.get("thumb"),
-    avatar: fd.get("avatar"),
-    cover: fd.get("cover"),
-    tags: fd.get("tags").split(",").map((t) => t.trim()).filter(Boolean),
-    bio: fd.get("bio"),
-    r18: fd.has("r18"),
-    works: []
-  };
-  save(ARTIST_KEY, [...addedArtists(), artist]);
-  saveFor(LINK_KEY, artist.id, parseLinks(fd.get("links")));
-  $("#artistForm").reset();
-  location.hash = "#/" + artist.id;
-});
-
-$("#linkDialog").addEventListener("close", () => {
-  if ($("#linkDialog").returnValue !== "ok") return;
-  saveFor(LINK_KEY, currentId(), parseLinks($("#linkForm").links.value));
-  render();
-});
+$("#addBtn").addEventListener("click", () => openArtistEditor());
+initEditors();
+initSync();
 
 $("#updateDialog").addEventListener("close", () => {
   if ($("#updateDialog").returnValue !== "ok") return;
@@ -308,25 +324,6 @@ $("#updateDialog").addEventListener("close", () => {
   const update = { id: "u" + Date.now(), date: fd.get("date"), title: fd.get("title"), url: fd.get("url") };
   saveFor(UPDATE_KEY, id, [update, ...(load(UPDATE_KEY, {})[id] || [])]);
   $("#updateForm").reset();
-  render();
-});
-
-$("#workDialog").addEventListener("close", () => {
-  if ($("#workDialog").returnValue !== "ok") return;
-  const fd = new FormData($("#workForm"));
-  const id = currentId();
-  const works = load(WORK_KEY, {});
-  works[id] = [{
-    id: "u" + Date.now(),
-    title: fd.get("title"),
-    type: fd.get("type"),
-    year: Number(fd.get("year")) || null,
-    cover: fd.get("cover"),
-    roles: fd.get("role") ? [fd.get("role")] : [],
-    url: fd.get("url")
-  }, ...(works[id] || [])];
-  save(WORK_KEY, works);
-  $("#workForm").reset();
   render();
 });
 

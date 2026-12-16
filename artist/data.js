@@ -16,7 +16,7 @@ const ARTISTS = [
     ],
     updates: FANTIA_NEWS.taka84,
     works: [
-      { title: "深夜の新作リップ実演会", type: "동인 영상", year: 2026, note: "판티아 · 4K", url: "https://fantia.jp/posts/4353076" },
+      { featured: true, cover: "featured/3796843.png", coverSource: "https://fantia.jp/posts/3796843", title: "深夜の新作リップ実演会", romaji: "심야 신작 립 시연회", type: "동인 영상", year: 2026, note: "판티아 · 4K · 표지는 HD판", url: "https://fantia.jp/posts/4353076" },
       { title: "ストレス解消施設", type: "동인 영상", year: 2026, note: "판티아", url: "https://fantia.jp/posts/4336119" },
       { title: "オナNISA", type: "동인 영상", year: 2026, note: "판티아", url: "https://fantia.jp/posts/4324815" }
     ]
@@ -35,9 +35,10 @@ const ARTISTS = [
     ],
     updates: FANTIA_NEWS.vicineko,
     works: [
-      { title: "Mona Daily Life with Slime – Fountain of Pleasure", type: "동인 영상", year: 2026, note: "페트리온 · 제작 중", url: "https://www.patreon.com/ViciNeko/posts/mona-daily-life-175763751" },
-      { title: "Cissia x Belle – Snack Hunt", type: "동인 영상", year: 2026, note: "페트리온 · 단편", url: "https://www.patreon.com/ViciNeko/posts/cissia-x-belle-9-157133847" },
-      { title: "Ganyu x Keqing – Winter Nights With You", type: "동인 영상", year: 2026, note: "페트리온 · 단편", url: "https://www.patreon.com/ViciNeko/posts/ganyu-x-keqing-o-147511398" },
+      { title: "Mona Daily Life with Slime – Fountain of Pleasure", romaji: "모나와 슬라임의 일상 · 분수 편", type: "동인 영상", year: 2026, note: "페트리온 · 제작 중", url: "https://www.patreon.com/ViciNeko/posts/mona-daily-life-175763751" },
+      { cover: "featured/70289191.webp", title: "Yomiya - Akuma Slayer 4K", romaji: "요이미야 · Akuma Slayer", type: "일러스트", year: 2022, note: "페트리온 · 2022-08-09 · 일반판", url: "https://www.patreon.com/ViciNeko/posts/yomiya-akuma-4k-70289191" },
+      { cover: "featured/2051123335522820407.jpg", coverSource: "https://x.com/vici_neko/status/2051123335522820407", title: "Cissia x Belle – Snack Hunt", type: "동인 영상", year: 2026, note: "페트리온 · 단편", url: "https://www.patreon.com/ViciNeko/posts/cissia-x-belle-9-157133847" },
+      { featured: true, cover: "featured/2008896778436051166.jpg", coverSource: "https://x.com/vici_neko/status/2008896778436051166", title: "Ganyu x Keqing – Winter Nights With You", type: "동인 영상", year: 2026, note: "페트리온 · 단편", url: "https://www.patreon.com/ViciNeko/posts/ganyu-x-keqing-o-147511398" },
       { title: "Fischl And Slime", type: "동인 영상", year: 2023, note: "이와라 · 2023-06-17 작업본 · Maniac DB 수록", url: "https://maniacdb.com/3d/artist/vicineko/" },
       { title: "Succubus HuTao – A Deal To Die For", type: "동인 영상", year: 2022, note: "이와라 · 2022-11-26 게시 · Maniac DB 수록", url: "https://maniacdb.com/3d/artist/vicineko/" },
       { title: "HuTao X Slime", type: "동인 영상", year: 2022, note: "이와라 · 2022-09-23 게시 · Maniac DB 수록", url: "https://maniacdb.com/3d/artist/vicineko/" }
@@ -55,7 +56,7 @@ const ARTISTS = [
     ],
     updates: FANTIA_NEWS.customudon,
     works: [
-      { title: "風呂場で2", type: "동인 영상", year: 2026, note: "판티아 · 5분 58초", url: "https://fantia.jp/posts/4204148" },
+      { featured: true, cover: "featured/fantia-4204148.png", title: "風呂場で2", romaji: "욕실에서 2", type: "동인 영상", year: 2026, note: "판티아 · 5분 58초", url: "https://fantia.jp/posts/4204148" },
       { title: "和服4", type: "동인 영상", year: 2026, note: "판티아 · 6분 37초", url: "https://fantia.jp/posts/3943639" },
       { title: "コスプレ5", type: "동인 영상", year: 2025, note: "판티아 · 3분 19초", url: "https://fantia.jp/posts/3827804" }
     ]
@@ -71,7 +72,8 @@ const ARTISTS = [
     ],
     updates: FANTIA_NEWS.flim13,
     works: [
-      { title: "奉仕巫女 咲良ハル", type: "동인 영상", year: 2025, note: "판티아 · 제작 경과 2", url: "https://fantia.jp/posts/3656535" },
+      { title: "奉仕巫女 咲良ハル", romaji: "봉사 무녀 사쿠라 하루", type: "동인 영상", year: 2025, note: "판티아 · 제작 경과 2", url: "https://fantia.jp/posts/3656535" },
+      { featured: true, cover: "featured/2883619.gif", title: "ギャルママのお出かけ中に", romaji: "갸루 마마의 외출 중에", type: "동인 영상", year: 2024, note: "판티아 · 2024-07-20", url: "https://fantia.jp/posts/2883619" },
       { title: "【MMD】北上さんにオナニーを手伝ってもらう動画", type: "동인 영상", year: 2017, note: "이와라 · 2017-01-28 게시 · Maniac DB 수록", url: "https://maniacdb.com/3d/artist/flim13/" }
     ]
   },
@@ -85,8 +87,385 @@ const ARTISTS = [
     ],
     updates: FANTIA_NEWS.blendy13,
     works: [
-      { title: "寝取られ秋葉様　競泳水着セクハラ編", type: "동인 영상", year: 2026, note: "판티아 · 전편 완성", url: "https://fantia.jp/posts/4346360" },
+      { featured: true, title: "寝取られ秋葉様　競泳水着セクハラ編", romaji: "아키하 님 · 경영 수영복 편", type: "동인 영상", year: 2026, note: "판티아 · 전편 완성", url: "https://fantia.jp/posts/4346360" },
       { title: "寝取られ秋葉様　チアコス乱交編", type: "동인 영상", note: "이와라 · 게시일 미확인", url: "https://ecchi.iwara.tv/videos/4kbwafpkz0tyv3k4m" }
+    ]
+  },
+  {
+    id: "annaanon", name: "Anna Anon", native: "lAnnaAnonl", r18: true,
+    tags: ["코이카츠", "3D 모델링", "동인 영상"],
+    bio: "3D 캐릭터 모델과 애니메이션을 제작함. 페트리온에 단편과 캐릭터 제작 과정을 공개함.",
+    links: [
+      { label: "페트리온", url: "https://www.patreon.com/lAnnaAnonl" },
+      { label: "X", url: "https://x.com/TheSafeAnnaAnon" },
+      { label: "픽시브", url: "https://www.pixiv.net/users/37736420" }
+    ],
+    updates: FANTIA_NEWS.annaanon,
+    works: [
+      { featured: true, cover: "featured/118653152.jpg", title: "Vault Girl Animation", romaji: "볼트 걸 애니메이션", type: "동인 영상", year: 2024, note: "픽시브 · 2024-05-12", url: "https://www.pixiv.net/artworks/118653152" },
+      { title: "Recruitment Drive", romaji: "신입 모집", type: "동인 영상", year: 2026, note: "페트리온 · 2026-04-26", url: "https://www.patreon.com/lAnnaAnonl/posts/recruitment-156580398" },
+      { title: "Scenic Views", type: "동인 영상", year: 2026, note: "페트리온 · 2026-04-26", url: "https://www.patreon.com/lAnnaAnonl/posts/scenic-views-156578367" }
+    ]
+  },
+  {
+    id: "bengugu", name: "Bengugu's MMD", native: "Bengugu", r18: true,
+    tags: ["MMD", "호요버스", "동인 영상"],
+    bio: "원신 캐릭터로 MMD 영상을 제작함. 「Fontaine_Duel」은 제작 단계별 영상과 완성본을 공개함.",
+    links: [
+      { label: "페트리온", url: "https://www.patreon.com/Bengugu" },
+      { label: "X", url: "https://x.com/bengugu945" }
+    ],
+    updates: FANTIA_NEWS.bengugu,
+    works: [
+      { cover: "featured/123309380.152.webp", frameAt: 152, title: "Xianyun_RAVE", romaji: "한운 · RAVE", type: "동인 영상", year: 2025, note: "페트리온 · 2025-02-28 · 일반판", url: "https://www.patreon.com/Bengugu/posts/genshin-impact-123309380" },
+      { featured: true, cover: "featured/135843748.290.webp", frameAt: 290, title: "Fontaine_Duel", romaji: "폰타인 결투", type: "동인 영상", year: 2025, note: "페트리온 · 2025-08-06", url: "https://www.patreon.com/Bengugu/posts/fontaine-duel-135843748" },
+      { title: "Xianyun_RAVE Plus", type: "동인 영상", year: 2025, note: "페트리온 · 2025-05-17", url: "https://www.patreon.com/Bengugu/posts/xianyun-rave-129202646" }
+    ]
+  },
+  {
+    id: "blobcg", name: "BlobCG", r18: true,
+    tags: ["3D 렌더링", "VR", "동인 영상"],
+    bio: "3D 렌더링과 애니메이션을 제작함. 「Ryza」의 추가 장면과 「Mythra」의 VR 버전을 별도로 공개함.",
+    links: [
+      { label: "페트리온", url: "https://www.patreon.com/BlobCG" },
+      { label: "X", url: "https://x.com/BlobCG" }
+    ],
+    updates: FANTIA_NEWS.blobcg,
+    works: [
+      { title: "Ryza Extra", type: "동인 영상", year: 2024, note: "페트리온 · 2024-05-22", url: "https://www.patreon.com/BlobCG/posts/ryza-extra-104703282" },
+      { featured: true, cover: "featured/2104623924466135267.jpg", title: "Admiral Nakhimov - Azur Lane", romaji: "어드미럴 나히모프 · 벽람항로", type: "동인 영상", year: 2026, note: "X · 2026-09-29", url: "https://x.com/BlobCG/status/2104623924466135267" },
+      { title: "Ryza", romaji: "라이자", type: "동인 영상", year: 2024, note: "페트리온 · 2024-04-21", url: "https://www.patreon.com/BlobCG/posts/ryza-release-102788223" },
+      { title: "Mythra VR", type: "동인 영상", year: 2024, note: "페트리온 · 2024-01-23", url: "https://www.patreon.com/BlobCG/posts/mythra-vr-97050841" }
+    ]
+  },
+  {
+    id: "croovensfw", name: "CrooveNSFW", native: "croove_nsfw", r18: true,
+    tags: ["블루아카", "일러스트", "동인 영상"],
+    bio: "일러스트와 영상을 제작함. 페트리온에서 월별 영상과 다음 작품의 제작 경과를 구분해 올림.",
+    links: [
+      { label: "페트리온", url: "https://www.patreon.com/croove" },
+      { label: "Linktree", url: "https://linktr.ee/crooveNSFW" },
+      { label: "X", url: "https://x.com/croove_nsfw" },
+      { label: "픽시브", url: "https://www.pixiv.net/users/97400494" },
+      { label: "이와라", url: "https://www.iwara.tv/profile/croove" }
+    ],
+    updates: FANTIA_NEWS.croovensfw,
+    works: [
+      { featured: true, cover: "featured/2083357035857584400.jpg", title: "💗😍⚓️", romaji: "2026년 8월 공개 영상", type: "동인 영상", year: 2026, note: "X · 2026-08-01", url: "https://x.com/croove_nsfw/status/2083357035857584400" },
+      { title: "[Video] November 2026", romaji: "2026년 11월 영상", type: "동인 영상", year: 2026, note: "페트리온 · 2026-11-07", url: "https://www.patreon.com/croove/posts/video-november-174616986" },
+      { title: "[Video] October 2026", type: "동인 영상", year: 2026, note: "페트리온 · 2026-10-03", url: "https://www.patreon.com/croove/posts/video-october-171275623" },
+      { title: "[Video] September 2026", type: "동인 영상", year: 2026, note: "페트리온 · 2026-09-05", url: "https://www.patreon.com/croove/posts/video-september-168650519" }
+    ]
+  },
+  {
+    id: "deliriumbear", name: "Delirium bear", native: "Deliriumベア@NTR", r18: true,
+    tags: ["코이카츠", "씬 데이터", "동인 영상"],
+    bio: "코이카츠로 장면을 연출하고 애니메이션과 이미지, 씬 데이터를 함께 공개함.",
+    links: [
+      { label: "페트리온", url: "https://www.patreon.com/u82901778" },
+      { label: "X", url: "https://x.com/Delirium_Bear" },
+      { label: "픽시브", url: "https://www.pixiv.net/users/12939170" }
+    ],
+    updates: FANTIA_NEWS.deliriumbear,
+    works: [
+      { featured: true, cover: "featured/125616223.webp", frameAt: 6, title: "私の図書館員 (My Librarian Chan) ⑦", romaji: "나의 사서 ⑦", type: "동인 영상", year: 2025, note: "페트리온 · 2025-03-31", url: "https://www.patreon.com/u82901778/posts/si-notu-shu-guan-125616223" },
+      { title: "もう少しだけ。。⑩", romaji: "조금만 더 ⑩", type: "동인 영상", year: 2026, note: "페트리온 · 2026-08-22", url: "https://www.patreon.com/u82901778/posts/moushao-shidake-167342511" },
+      { title: "夏色のコワレモノ - 01", type: "동인 영상", year: 2026, note: "페트리온 · 2026-05-14", url: "https://www.patreon.com/u82901778/posts/xia-se-01-158269300" },
+      { title: "私の図書館員 ⑧", romaji: "My Librarian Chan", type: "동인 영상", year: 2026, note: "페트리온 · 2026-03-16", url: "https://www.patreon.com/u82901778/posts/si-notu-shu-guan-153181277" }
+    ]
+  },
+  {
+    id: "eatwaffles", name: "EatWaffles", native: "eat waffles · DoujinWaffles", r18: true,
+    tags: ["코이카츠", "CharaStudio", "동인 영상"],
+    bio: "MMD로 활동을 시작해 코이카츠의 CharaStudio로 옮긴 3D 애니메이터. 팬박스에 의상별 버전과 작업 소식을 올림.",
+    links: [
+      { label: "픽시브 팬박스", url: "https://eatwaffles.fanbox.cc/" },
+      { label: "픽시브", url: "https://www.pixiv.net/users/85017553" },
+      { label: "이와라", url: "https://www.iwara.tv/profile/eatwaffles" },
+      { label: "X", url: "https://x.com/DoujinWaffles" }
+    ],
+    updates: FANTIA_NEWS.eatwaffles,
+    works: [
+      { featured: true, cover: "featured/12958577.jpg", title: "Sunbringer Dracaene + alt outfit", romaji: "선브링어 드라케네 · 의상 버전", type: "동인 영상", year: 2026, note: "픽시브 팬박스 · 2026-11-19", url: "https://eatwaffles.fanbox.cc/posts/12958577" },
+      { title: "Thiren NPC", type: "동인 영상", year: 2026, note: "픽시브 팬박스 · 2026-05-13", url: "https://eatwaffles.fanbox.cc/posts/11899469" }
+    ]
+  },
+  {
+    id: "kemkem", name: "kemkem", native: "kemkemMMD", r18: true,
+    tags: ["MMD", "동인 영상"],
+    bio: "트럼프 무늬로 캐릭터를 구분하는 MMD 작가. 판티아에 캐릭터와 음성이 다른 버전, 월별 제작 경과를 올림.",
+    links: [
+      { label: "판티아", url: "https://fantia.jp/fanclubs/114707" },
+      { label: "X", url: "https://x.com/kemkemMMD" },
+      { label: "이와라", url: "https://www.iwara.tv/profile/kemkem" },
+      { label: "Maniac DB (작품 색인)", url: "https://maniacdb.com/3d/artist/kemkem/" }
+    ],
+    updates: FANTIA_NEWS.kemkem,
+    works: [
+      { featured: true, cover: "featured/fantia-4300885.png", title: "♣が金ビキニで・・・", type: "동인 영상", year: 2026, note: "판티아 · 2026-10-27", url: "https://fantia.jp/posts/4300885" },
+      { title: "♠でラビットホール", romaji: "래빗홀", type: "동인 영상", year: 2024, note: "이와라 · Maniac DB 수록 · 2024-09-27", url: "https://maniacdb.com/3d/artist/kemkem/" },
+      { title: "♣と体育倉庫で・・・", type: "동인 영상", year: 2023, note: "이와라 · Maniac DB 수록 · 2023-06-12", url: "https://maniacdb.com/3d/artist/kemkem/" }
+    ]
+  },
+  {
+    id: "kitourijicho", name: "Kitou Rijicho", native: "鬼頭 茂樹 理事長", r18: true,
+    tags: ["연재", "3D 애니메이션", "동인 영상"],
+    bio: "판티아에서 시즌과 회차별로 3D 영상을 연재함. 같은 회차의 의상과 카메라 연출을 바꾼 버전도 제작함.",
+    links: [
+      { label: "판티아", url: "https://fantia.jp/fanclubs/79222" },
+      { label: "X", url: "https://x.com/kitou_rijicho" }
+    ],
+    updates: FANTIA_NEWS.kitourijicho,
+    works: [
+      { featured: true, title: "僕の好きな人はヤリマンだった シーズン3", romaji: "내가 좋아하는 그 아이는 걸레였다 시즌 3", type: "동인 영상", year: 2026, note: "판티아 · 2026-08-08 · 제1화", url: "https://fantia.jp/posts/4184672" },
+      { title: "변태 경찰 시즌 2", type: "동인 영상", note: "4K · 보유본 표기" }
+    ]
+  },
+  {
+    id: "mrnoface", name: "Mr. No Face", r18: true,
+    tags: ["젠존제", "4K", "동인 영상"],
+    bio: "젠레스 존 제로의 엔젤 디를 다룬 「AOD- COUNTDOWNKRUSH!」를 제작함. 보유본은 4K 60fps 영상에 효과음을 넣은 버전임.",
+    works: [
+      { featured: true, title: "AOD- COUNTDOWNKRUSH!", type: "동인 영상", note: "보유본 · 3840×2160 · 60fps · 7분 56초" }
+    ]
+  },
+  {
+    id: "ngon", name: "Ngon", native: "Ngon's MMD Club · Ngon_MMD", r18: true,
+    tags: ["MMD", "4K", "동인 영상"],
+    bio: "MMD 댄스 영상을 제작함. 페트리온과 판티아에서 활동하며 이전 작품을 4K로 다시 공개함.",
+    links: [
+      { label: "페트리온", url: "https://www.patreon.com/Ngon_MMD" },
+      { label: "판티아", url: "https://fantia.jp/fanclubs/26637" },
+      { label: "Linktree", url: "https://linktr.ee/ngon_mmd" },
+      { label: "이와라", url: "https://www.iwara.tv/profile/ngon" }
+    ],
+    updates: FANTIA_NEWS.ngon,
+    works: [
+      { featured: true, cover: "featured/fantia-4256875.jpg", coverSource: "https://fantia.jp/posts/4256875", title: "Soniko and the Gentleman Hands' Friendly Hip-Swinging Dance", romaji: "소니코 댄스 · 미니 리메이크", type: "동인 영상", year: 2026, note: "페트리온 · 2026-09-27 · 미니 리메이크", url: "https://www.patreon.com/Ngon_MMD/posts/soniko-and-hands-170723042" },
+      { title: "Mash NTR Series", type: "동인 영상", year: 2025, note: "페트리온 · 2025-09-30 · 구작 재공개", url: "https://www.patreon.com/Ngon_MMD/posts/old-videos-mash-140098026" }
+    ]
+  },
+  {
+    id: "pehkoi", name: "Peh-koi", r18: true,
+    tags: ["애니메이션", "동인 영상"],
+    bio: "팬박스에 신작 예고를 먼저 올린 뒤 고화질판과 무음판을 나눠 공개함.",
+    links: [
+      { label: "픽시브 팬박스", url: "https://peh-koi.fanbox.cc/" },
+      { label: "픽시브", url: "https://www.pixiv.net/users/1362832" },
+      { label: "X", url: "https://x.com/Pelial072636761" }
+    ],
+    updates: FANTIA_NEWS.pehkoi,
+    works: [
+      { title: "NTRの天使様4.3", romaji: "NTR 천사님 4.3", type: "동인 영상", year: 2026, note: "픽시브 팬박스 · 2026-12-09 · 고화질판", url: "https://peh-koi.fanbox.cc/posts/12901465" },
+      { featured: true, cover: "featured/12875847.jpg", title: "彼女、NTRます：千鶴➁", type: "동인 영상", year: 2026, note: "픽시브 팬박스 · 2026-12-05 · 무음판", url: "https://peh-koi.fanbox.cc/posts/12875847" }
+    ]
+  },
+  {
+    id: "sodeno19", name: "Sodeno19", r18: true,
+    tags: ["3D 애니메이션", "원신", "동인 영상"],
+    bio: "3D 포스터와 애니메이션을 제작함. 장편 제작 경과를 순서대로 공개하고 캐릭터별 단편도 올림.",
+    links: [
+      { label: "페트리온", url: "https://www.patreon.com/sodeno19" },
+      { label: "X", url: "https://x.com/sodeno191" }
+    ],
+    updates: FANTIA_NEWS.sodeno19,
+    works: [
+      { featured: true, cover: "featured/2042085958011548145.jpg", title: "Fluerdelys short 1", romaji: "플뢰르 드 리스 단편 1", type: "동인 영상", year: 2026, note: "X · 2026-04-09", url: "https://x.com/sodeno191/status/2042085958011548145" },
+      { title: "cartethyia full", romaji: "카르티시아 완성본", type: "동인 영상", year: 2026, note: "페트리온 · 2026-12-13", url: "https://www.patreon.com/sodeno19/posts/cartethyia-full-178111054" },
+      { title: "sparxie short 1", type: "동인 영상", year: 2026, note: "페트리온 · 2026-09-14", url: "https://www.patreon.com/sodeno19/posts/sparxie-short-1-169511521" },
+      { title: "rosaria short 1", type: "동인 영상", year: 2026, note: "페트리온 · 2026-08-03", url: "https://www.patreon.com/sodeno19/posts/rosaria-short-1-165687508" }
+    ]
+  },
+  {
+    id: "takoiyaki", name: "TAKOIyaki", native: "taKOIyaki · takoiyaki69", r18: true,
+    tags: ["호요버스", "3D 애니메이션", "동인 영상"],
+    bio: "게임 캐릭터가 등장하는 영상을 제작함. 페트리온에 제작 경과와 완성본, 배경음악만 남긴 버전을 올림.",
+    links: [
+      { label: "페트리온", url: "https://www.patreon.com/Takoiyaki" },
+      { label: "Linktree", url: "https://linktr.ee/takoiyaki" },
+      { label: "X", url: "https://x.com/takoiyaki69" },
+      { label: "픽시브", url: "https://www.pixiv.net/users/95733465" }
+    ],
+    updates: FANTIA_NEWS.takoiyaki,
+    works: [
+      { featured: true, cover: "featured/178087411.png", title: "Astra x Evelyn_Fiyacraka", romaji: "아스트라 × 이블린 · Fiyacraka", type: "동인 영상", year: 2026, note: "페트리온 · 2026-12-13 · 완성본", url: "https://www.patreon.com/Takoiyaki/posts/astra-x-evelyn-178087411" },
+      { title: "HYPNOSIS - ft. Mlondoll", type: "동인 영상", year: 2026, note: "페트리온 · 2026-07-31 · 40초", url: "https://www.patreon.com/Takoiyaki/posts/40s-short-video-165318200" }
+    ]
+  },
+  {
+    id: "tamangoworks", name: "tamangoworks", r18: true,
+    tags: ["3DCG", "동인 서클", "동인 영상"],
+    bio: "「人妻ビルドトレーニング」과 「one room gal」을 DLsite에서 발매한 동인 서클.",
+    links: [
+      { label: "DLsite", url: "https://www.dlsite.com/maniax/circle/profile/=/maker_id/RG43514.html" }
+    ],
+    updates: [
+      { date: "2025-03-31", title: "one room gal", url: "https://www.dlsite.com/maniax/work/=/product_id/RJ01348097.html" },
+      { date: "2018-12-08", title: "人妻ビルドトレーニング", url: "https://www.dlsite.com/maniax/work/=/product_id/RJ238652.html" }
+    ],
+    works: [
+      { cover: "featured/RJ01348097.webp", frameAt: 155, title: "one room gal", romaji: "원룸 갸루", type: "동인 영상", year: 2025, note: "DLsite · 2025-03-31", url: "https://www.dlsite.com/maniax/work/=/product_id/RJ01348097.html" },
+      { featured: true, cover: "featured/RJ238652.1102.webp", frameAt: 1102, title: "人妻ビルドトレーニング", type: "동인 영상", year: 2018, note: "DLsite · 2018-12-08", url: "https://www.dlsite.com/maniax/work/=/product_id/RJ238652.html" }
+    ]
+  },
+  {
+    id: "ubermation", name: "Übermation", native: "uebermation", r18: true,
+    tags: ["원신", "3D 렌더링", "동인 영상"],
+    bio: "3D 애니메이션과 렌더 이미지를 제작함. 「Mona」는 파트별로 공개한 뒤 4K와 1080p 통합본을 올림.",
+    links: [
+      { label: "페트리온", url: "https://www.patreon.com/uebermation" },
+      { label: "픽시브 팬박스", url: "https://uebermation.fanbox.cc/" }
+    ],
+    updates: FANTIA_NEWS.ubermation,
+    works: [
+      { featured: true, cover: "featured/177274997.242.webp", frameAt: 242, title: "Mona Full", romaji: "모나", type: "동인 영상", year: 2026, note: "페트리온 · 2026-12-04 · 4K·1080p", url: "https://www.patreon.com/uebermation/posts/mona-full-4k-alt-177274997" },
+      { title: "Remielle - Renders", type: "일러스트", year: 2026, note: "페트리온 · 2026-12-08 · 렌더 이미지", url: "https://www.patreon.com/uebermation/posts/remielle-renders-177604394" }
+    ]
+  },
+  {
+    id: "acha", name: "あちゃ", native: "아챠 · atya001", r18: true,
+    tags: ["MMD", "3D 애니메이션", "동인 영상"],
+    bio: "판티아의 「あちゃファンクラブ」에서 MMD 영상과 캐릭터 소개, 자막을 추가한 버전을 공개함.",
+    links: [
+      { label: "판티아", url: "https://fantia.jp/fanclubs/119451" },
+      { label: "X", url: "https://x.com/atya001" },
+      { label: "픽시브", url: "https://www.pixiv.net/users/246189" }
+    ],
+    updates: FANTIA_NEWS.acha,
+    works: [
+      { featured: true, cover: "featured/867598.webp", frameAt: 1, title: "「爆乳ビッチちゃんのドスケベサロン」 メニューを決める前に爆乳パイズリで ドスケベアピールお試しブッコヌキ♥", romaji: "살롱 · 체험 편", type: "동인 영상", year: 2021, note: "판티아 · 2021-08-26", url: "https://fantia.jp/posts/867598" },
+      { title: "媚津痴女学院 2", type: "동인 영상", year: 2026, note: "판티아 · 2026-10-24 · 시리즈 2편", url: "https://fantia.jp/posts/4296770" },
+      { title: "媚津痴女学院", type: "동인 영상", year: 2026, note: "판티아 · 2026-09-26 · 시리즈 1편 · 자막판 추가", url: "https://fantia.jp/posts/4254190" }
+    ]
+  },
+  {
+    id: "ayakashiworks", name: "あやかしワークス", native: "아야카시 웍스", r18: true,
+    tags: ["3DCG", "동인 서클", "동인 영상"],
+    bio: "「妹るーてぃん！」 시리즈를 제작한 동인 서클. 2022년 첫 편에 이어 2026년 후속편을 발매함.",
+    links: [
+      { label: "DLsite", url: "https://www.dlsite.com/maniax/circle/profile/=/maker_id/RG62156.html" }
+    ],
+    updates: [
+      { date: "2026-08-15", title: "妹るーてぃん！2", url: "https://www.dlsite.com/maniax/work/=/product_id/RJ01652706.html" },
+      { date: "2022-01-08", title: "妹るーてぃん!", url: "https://www.dlsite.com/maniax/work/=/product_id/RJ365250.html" }
+    ],
+    works: [
+      { featured: true, title: "妹るーてぃん！2", romaji: "여동생 루틴! 2", type: "동인 영상", year: 2026, note: "DLsite · 2026-08-15", url: "https://www.dlsite.com/maniax/work/=/product_id/RJ01652706.html" },
+      { title: "妹るーてぃん!", romaji: "여동생 루틴! 1", type: "동인 영상", year: 2022, note: "DLsite · 2022-01-08", url: "https://www.dlsite.com/maniax/work/=/product_id/RJ365250.html" }
+    ]
+  },
+  {
+    id: "ayagidaifuku", name: "あやぎ大福", native: "아야기 다이후쿠 · IN_THE_MOCHI", r18: true,
+    tags: ["일러스트", "애니메이션", "동인 영상"],
+    bio: "판티아의 「和菓子会員」에서 캐릭터 일러스트와 스케치를 공개하며 영상도 제작함.",
+    links: [
+      { label: "판티아", url: "https://fantia.jp/fanclubs/9712" },
+      { label: "픽시브", url: "https://www.pixiv.net/users/106903" },
+      { label: "X", url: "https://x.com/IN_THE_MOCHI" }
+    ],
+    updates: FANTIA_NEWS.ayagidaifuku,
+    works: [
+      { cover: "featured/4270202.png", title: "ミルクokyn", type: "일러스트", year: 2026, note: "판티아 · 2026-10-05", url: "https://fantia.jp/posts/4270202" },
+      { featured: true, cover: "featured/4053024.png", title: "水着lmyちゃん", type: "일러스트", year: 2026, note: "판티아 · 2026-05-16", url: "https://fantia.jp/posts/4053024" },
+      { cover: "featured/4247751.png", title: "水着メイドkyちゃん", type: "일러스트", year: 2026, note: "판티아 · 2026-09-21", url: "https://fantia.jp/posts/4247751" },
+      { title: "らくがきsonちゃん", type: "일러스트", year: 2026, note: "판티아 · 2026-08-31 · 스케치", url: "https://fantia.jp/posts/4219349" }
+    ]
+  },
+  {
+    id: "sandwichworks", name: "さんどいっちわーくす", native: "샌드위치 웍스", r18: true,
+    tags: ["3DCG", "동인 서클", "동인 영상"],
+    bio: "「여름방학의 보물찾기」를 제작한 3D 영상 서클. 중편은 2022년 일본어판에 이어 2023년 한국어 자막판을 발매함.",
+    links: [
+      { label: "DLsite", url: "https://www.dlsite.com/maniax/circle/profile/=/maker_id/RG19360.html" }
+    ],
+    updates: [
+      { date: "2022-12-12", title: "たからさがしのなつやすみ【中編】", url: "https://www.dlsite.com/maniax/work/=/product_id/RJ01000387.html" },
+      { date: "2014-03-01", title: "たからさがしのなつやすみ【前編】", url: "https://www.dlsite.com/maniax/work/=/product_id/RJ112034.html" }
+    ],
+    works: [
+      { featured: true, title: "たからさがしのなつやすみ【中編】", romaji: "여름방학의 보물찾기 중편", type: "동인 영상", year: 2022, note: "DLsite · 2022-12-12 · 한국어 자막판 2023년", url: "https://www.dlsite.com/maniax/work/=/product_id/RJ01000387.html" },
+      { title: "たからさがしのなつやすみ【前編】", romaji: "여름방학의 보물찾기 전편", type: "동인 영상", year: 2014, note: "DLsite · 2014-03-01", url: "https://www.dlsite.com/maniax/work/=/product_id/RJ112034.html" }
+    ]
+  },
+  {
+    id: "myurumake", name: "みゅるめーく", native: "myurumake", r18: true,
+    tags: ["3DCG", "동인 서클", "동인 영상"],
+    bio: "3DCG 애니메이션을 제작하는 동인 서클. 2022년과 2025년에 매니저 시리즈를 한 편씩 발매함.",
+    links: [
+      { label: "DLsite", url: "https://www.dlsite.com/maniax/circle/profile/=/maker_id/RG69076.html" }
+    ],
+    updates: [
+      { date: "2025-08-07", title: "都合のいい性処理マネージャー 沙里ちゃんは今日も、される。", url: "https://www.dlsite.com/maniax/work/=/product_id/RJ01387326.html" },
+      { date: "2022-09-29", title: "僕らの都合のいい性処理マネージャー", url: "https://www.dlsite.com/maniax/work/=/product_id/RJ422284.html" }
+    ],
+    works: [
+      { featured: true, title: "都合のいい性処理マネージャー 沙里ちゃんは今日も、される。", romaji: "매니저 시리즈 · 사리 편", type: "동인 영상", year: 2025, note: "DLsite · 2025-08-07", url: "https://www.dlsite.com/maniax/work/=/product_id/RJ01387326.html" },
+      { title: "僕らの都合のいい性処理マネージャー", type: "동인 영상", year: 2022, note: "DLsite · 2022-09-29", url: "https://www.dlsite.com/maniax/work/=/product_id/RJ422284.html" }
+    ]
+  },
+  {
+    id: "mipoz", name: "みポZ", native: "MiPoZ · 미포Z", r18: true,
+    tags: ["3DCG", "1인 서클", "동인 영상"],
+    bio: "みポ가 혼자 운영하는 3D 영상 서클. DLsite에서 「とりま、行為。」 시리즈를 발매하고 판티아에 제작 일지를 올림.",
+    links: [
+      { label: "판티아", url: "https://fantia.jp/fanclubs/42689" },
+      { label: "DLsite", url: "https://www.dlsite.com/maniax/circle/profile/=/maker_id/RG13735.html" }
+    ],
+    updates: FANTIA_NEWS.mipoz,
+    works: [
+      { featured: true, title: "とりま、行為。8", romaji: "일단, 행위. 8", type: "동인 영상", year: 2026, note: "DLsite · 2026-04-27", url: "https://www.dlsite.com/maniax/work/=/product_id/RJ01616335.html" },
+      { title: "とりま、行為。7", type: "동인 영상", year: 2021, note: "DLsite · 2021-07-08", url: "https://www.dlsite.com/maniax/work/=/product_id/RJ334476.html" },
+      { title: "とりま、行為。6", type: "동인 영상", year: 2018, note: "DLsite · 2018-11-30", url: "https://www.dlsite.com/maniax/work/=/product_id/RJ240284.html" }
+    ]
+  },
+  {
+    id: "mitsuboshil", name: "ミツボシ", native: "mitsuboshiL · 미츠보시", r18: true,
+    tags: ["Unity", "3D 애니메이션", "동인 영상"],
+    bio: "Unity로 3D 애니메이션을 제작함. 판티아에 신작과 영상 형식 관련 공지를 올리고 이와라에도 작품을 공개함.",
+    links: [
+      { label: "판티아", url: "https://fantia.jp/fanclubs/161284" },
+      { label: "페트리온", url: "https://www.patreon.com/mitsuboshil" },
+      { label: "픽시브 팬박스", url: "https://mitsuboshil.fanbox.cc/" },
+      { label: "Ci-en", url: "https://ci-en.dlsite.com/creator/37111" },
+      { label: "X", url: "https://x.com/mitsuboshiL" },
+      { label: "이와라", url: "https://www.iwara.tv/profile/mitsuboshil" },
+      { label: "Maniac DB (작품 색인)", url: "https://maniacdb.com/3d/artist/mitsuboshil/" }
+    ],
+    updates: FANTIA_NEWS.mitsuboshil,
+    works: [
+      { title: "ゆんゆんウィズバニー！", romaji: "융융 위즈 바니!", type: "동인 영상", year: 2026, note: "판티아 · 2026-10-31", url: "https://fantia.jp/posts/4309286" },
+      { title: "雪見温泉", type: "동인 영상", year: 2026, note: "판티아 · 2026-06-22", url: "https://fantia.jp/posts/4111354" },
+      { featured: true, cover: "featured/3742582.png", title: "秋祭り", romaji: "가을 축제", type: "동인 영상", year: 2025, note: "판티아 · 2025-11-10", url: "https://fantia.jp/posts/3742582" }
+    ]
+  },
+  {
+    id: "haruya3d", name: "春屋", native: "Haruya3D · 하루야", r18: true,
+    tags: ["원신", "3DCG", "동인 영상"],
+    bio: "원신 캐릭터를 소재로 3D CG를 제작함. 페트리온에 푸리나, 클로린드, 아를레키노의 작업 과정과 개별 작품을 공개함.",
+    links: [
+      { label: "페트리온", url: "https://www.patreon.com/haruya3d" },
+      { label: "픽시브 팬박스", url: "https://haruya3d.fanbox.cc/" }
+    ],
+    updates: FANTIA_NEWS.haruya3d,
+    works: [
+      { featured: true, cover: "featured/103315918.150.webp", frameAt: 150, title: "Arlecchino", romaji: "아를레키노", type: "동인 영상", year: 2024, note: "페트리온 · 2024-04-30", url: "https://www.patreon.com/haruya3d/posts/arlecchino-103315918" },
+      { cover: "featured/100076432.72.webp", frameAt: 72, title: "Clorinde", romaji: "클로린드", type: "동인 영상", year: 2024, note: "페트리온 · 2024-03-10", url: "https://www.patreon.com/haruya3d/posts/clorinde-100076432" },
+      { cover: "featured/97260900.webp", frameAt: 115, title: "Furina", romaji: "푸리나", type: "동인 영상", year: 2024, note: "페트리온 · 2024-01-27", url: "https://www.patreon.com/haruya3d/posts/furina-97260900" }
+    ]
+  },
+  {
+    id: "kamihikoki", name: "紙飛行機", native: "kamihikoki_mmd · 종이비행기", r18: true,
+    tags: ["MMD", "블루아카", "호요버스"],
+    bio: "페트리온에서 kamihikoki_mmd 명의로 활동함. 같은 영상을 4K와 1080p로 나눠 공개함.",
+    links: [
+      { label: "페트리온", url: "https://www.patreon.com/new_folder_mmd" }
+    ],
+    updates: FANTIA_NEWS.kamihikoki,
+    works: [
+      { featured: true, cover: "featured/98825445.185.webp", frameAt: 185, title: "2402_new job for kafka", romaji: "카프카의 새 일자리", type: "동인 영상", year: 2024, note: "페트리온 · 2024-02-20 · 보유 편집본", url: "https://www.patreon.com/new_folder_mmd/posts/2402-new-job-for-98825445" },
+      { title: "Lynae", type: "동인 영상", year: 2026, note: "페트리온 · 2026-11-08 · 4K·1080p", url: "https://www.patreon.com/new_folder_mmd/posts/lynae-4k-174772737" },
+      { title: "Casino job", type: "동인 영상", year: 2026, note: "페트리온 · 2026-05-25 · 4K·1080p", url: "https://www.patreon.com/new_folder_mmd/posts/casino-job-4k-159219282" },
+      { title: "Evelyn", romaji: "이블린", type: "동인 영상", year: 2025, note: "페트리온 · 2025-12-16 · 4K·1080p", url: "https://www.patreon.com/new_folder_mmd/posts/evelyn-4k-145977526" }
     ]
   },
   {
