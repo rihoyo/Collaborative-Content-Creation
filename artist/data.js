@@ -1,7 +1,38 @@
 // 작가 목록과 작품. 사진·표지 이미지는 AniList(공개 애니/만화 DB)의 실제 URL.
 // thumb: 메인 목록 썸네일, cover: 작가 페이지 상단 배너, avatar: 프로필 사진
 // links: [{ label: "X", url: "https://..." }] 형식으로 공식 링크를 추가하면 프로필에 버튼으로 나옴.
+// r18: true 로 두면 "R18 표시"를 켠 사람에게만 보임.
+// updates: [{ date: "2026-12-01", title: "신작 공개", url: "https://..." }] 로 소식을 적으면 주기가 자동 계산됨.
 const ARTISTS = [
+  {
+    id: "flim13", name: "필름13", native: "Flim13 · フリム", r18: true,
+    tags: ["MMD", "동인 영상"],
+    bio: "판티아 ‘動画置場’에 작품과 제작 경과를 올림.",
+    links: [
+      { label: "판티아", url: "https://fantia.jp/fanclubs/5644" },
+      { label: "이와라", url: "https://www.iwara.tv/profile/flim13" },
+      { label: "X", url: "https://x.com/Flim_13a" }
+    ],
+    updates: FANTIA_NEWS.flim13,
+    works: [
+      { title: "奉仕巫女 咲良ハル", type: "동인 영상", year: 2025, note: "판티아 · 제작 경과 2", url: "https://fantia.jp/posts/3656535" },
+      { title: "【MMD】北上さんにオナニーを手伝ってもらう動画", type: "동인 영상", year: 2017, note: "이와라 · 2017-01-28 게시 · Maniac DB 수록", url: "https://maniacdb.com/3d/artist/flim13/" }
+    ]
+  },
+  {
+    id: "blendy13", name: "블랜디13", native: "Blendy13 · blendy", r18: true,
+    tags: ["MMD", "동인 영상"],
+    bio: "토오노 아키하를 주인공으로 한 MMD 시리즈를 제작함.",
+    links: [
+      { label: "판티아", url: "https://fantia.jp/fanclubs/2279" },
+      { label: "이와라", url: "https://www.iwara.tv/users/blendy13" }
+    ],
+    updates: FANTIA_NEWS.blendy13,
+    works: [
+      { title: "寝取られ秋葉様　競泳水着セクハラ編", type: "동인 영상", year: 2026, note: "판티아 · 전편 완성", url: "https://fantia.jp/posts/4346360" },
+      { title: "寝取られ秋葉様　チアコス乱交編", type: "동인 영상", note: "이와라 · 게시일 미확인", url: "https://ecchi.iwara.tv/videos/4kbwafpkz0tyv3k4m" }
+    ]
+  },
   {
     "id": "zun",
     "name": "ZUN",

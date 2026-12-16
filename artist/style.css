@@ -9,6 +9,9 @@
   --line: #f0e6f3;
   --r: 12px;
 }
+.artist-mark, .work-mark { display: grid; place-items: center; height: 100%; color: var(--lav); font-size: 2rem; font-weight: 800; }
+.work-mark { aspect-ratio: 16 / 9; }
+#lbImg[hidden] { display: none; }
 * { box-sizing: border-box; }
 body {
   margin: 0;
@@ -92,6 +95,30 @@ main { max-width: 1240px; margin: 0 auto; padding: 28px 32px 80px; }
 .tile .sub { margin: 0 2px; font-size: 12px; color: var(--sub); }
 .tile .sub b { color: var(--pink); }
 .empty { color: var(--sub); text-align: center; padding: 50px; }
+
+/* ===== 업데이트 ===== */
+.up-box { background: #fff; border: 2px solid var(--line); border-radius: 14px; padding: 16px 20px; margin-bottom: 24px; }
+.up-box .add { margin-left: auto; font-size: 14px; }
+.up-list { list-style: none; margin: 0; padding: 0; max-height: 340px; overflow-y: auto; }
+.up-list li { display: flex; align-items: center; gap: 12px; padding: 9px 0; border-top: 1px solid var(--line); font-size: 14px; }
+.up-list time { flex: 0 0 64px; color: var(--sub); font-size: 13px; }
+.up-list a { color: inherit; text-decoration: none; }
+.up-list a:hover { color: var(--pink); }
+.up-list .tag { margin: 0; white-space: nowrap; }
+.up-who { font-weight: 800; white-space: nowrap; }
+.up-title { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.up-del { color: var(--sub); }
+.up-summary { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-bottom: 14px; font-size: 14px; color: var(--sub); }
+.up-summary b { color: var(--ink); }
+.up-none { margin: 0; color: var(--sub); font-size: 14px; }
+.up-badge { display: inline-block; padding: 3px 9px; border-radius: 8px; font-size: 12px; font-weight: 700; background: #f4eff7; color: var(--sub); }
+.up-badge.active { background: #dcf8f3; color: #0c7a6b; }
+.up-badge.due { background: #fff1d6; color: #8a5a00; }
+.up-badge.late { background: var(--pink-soft); color: #c22765; }
+.a-body .up-badge { margin-top: 10px; }
+.a-r18 { position: absolute; left: 10px; top: 10px; padding: 3px 9px; border-radius: 6px; background: #d81e5b; color: #fff; font-size: 12px; font-weight: 800; }
+dialog .check { display: flex; align-items: center; gap: 8px; }
+dialog .check input { width: auto; margin: 0; }
 
 /* 라이트박스 */
 .lightbox { position: fixed; inset: 0; z-index: 50; background: rgba(42,35,64,.92); display: flex; align-items: center; justify-content: center; }
