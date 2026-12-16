@@ -5,6 +5,62 @@
 // updates: [{ date: "2026-12-01", title: "신작 공개", url: "https://..." }] 로 소식을 적으면 주기가 자동 계산됨.
 const ARTISTS = [
   {
+    id: "taka84", name: "taka84", native: "타카84", r18: true,
+    tags: ["MMD", "동인 영상"],
+    bio: "MMD 영상을 제작하고 판티아에 HD·4K 버전을 올림.",
+    links: [
+      { label: "판티아", url: "https://fantia.jp/fanclubs/13743" },
+      { label: "픽시브 팬박스", url: "https://taka84.fanbox.cc/" },
+      { label: "페트리온", url: "https://www.patreon.com/taka84_mmd" },
+      { label: "X", url: "https://x.com/taka84_mmd" }
+    ],
+    updates: FANTIA_NEWS.taka84,
+    works: [
+      { title: "深夜の新作リップ実演会", type: "동인 영상", year: 2026, note: "판티아 · 4K", url: "https://fantia.jp/posts/4353076" },
+      { title: "ストレス解消施設", type: "동인 영상", year: 2026, note: "판티아", url: "https://fantia.jp/posts/4336119" },
+      { title: "オナNISA", type: "동인 영상", year: 2026, note: "판티아", url: "https://fantia.jp/posts/4324815" }
+    ]
+  },
+  {
+    id: "vicineko", name: "ViciNeko", native: "비시네코", r18: true,
+    tags: ["3D 애니메이션", "동인 영상"],
+    bio: "Kitsune와 함께 3D 애니메이션을 제작하며 페트리온에 작업 과정과 단편을 공개함.",
+    links: [
+      { label: "공식 홈페이지", url: "https://vicineko.carrd.co/" },
+      { label: "페트리온", url: "https://www.patreon.com/ViciNeko" },
+      { label: "픽시브", url: "https://www.pixiv.net/users/65353236" },
+      { label: "X", url: "https://x.com/vici_neko" },
+      { label: "SubscribeStar", url: "https://subscribestar.adult/vicineko" },
+      { label: "이와라 (Maniac DB 출처)", url: "https://www.iwara.tv/profile/vicineko" }
+    ],
+    updates: FANTIA_NEWS.vicineko,
+    works: [
+      { title: "Mona Daily Life with Slime – Fountain of Pleasure", type: "동인 영상", year: 2026, note: "페트리온 · 제작 중", url: "https://www.patreon.com/ViciNeko/posts/mona-daily-life-175763751" },
+      { title: "Cissia x Belle – Snack Hunt", type: "동인 영상", year: 2026, note: "페트리온 · 단편", url: "https://www.patreon.com/ViciNeko/posts/cissia-x-belle-9-157133847" },
+      { title: "Ganyu x Keqing – Winter Nights With You", type: "동인 영상", year: 2026, note: "페트리온 · 단편", url: "https://www.patreon.com/ViciNeko/posts/ganyu-x-keqing-o-147511398" },
+      { title: "Fischl And Slime", type: "동인 영상", year: 2023, note: "이와라 · 2023-06-17 작업본 · Maniac DB 수록", url: "https://maniacdb.com/3d/artist/vicineko/" },
+      { title: "Succubus HuTao – A Deal To Die For", type: "동인 영상", year: 2022, note: "이와라 · 2022-11-26 게시 · Maniac DB 수록", url: "https://maniacdb.com/3d/artist/vicineko/" },
+      { title: "HuTao X Slime", type: "동인 영상", year: 2022, note: "이와라 · 2022-09-23 게시 · Maniac DB 수록", url: "https://maniacdb.com/3d/artist/vicineko/" }
+    ]
+  },
+  {
+    id: "customudon", name: "커스텀 우동", native: "Custom_Udon", r18: true,
+    tags: ["Blender", "동인 영상"],
+    bio: "Blender로 오리지널 3D 영상을 제작함.",
+    links: [
+      { label: "판티아", url: "https://fantia.jp/fanclubs/25276" },
+      { label: "픽시브", url: "https://www.pixiv.net/users/115051" },
+      { label: "픽시브 팬박스", url: "https://customudon.fanbox.cc/" },
+      { label: "Ci-en", url: "https://ci-en.dlsite.com/creator/15779" }
+    ],
+    updates: FANTIA_NEWS.customudon,
+    works: [
+      { title: "風呂場で2", type: "동인 영상", year: 2026, note: "판티아 · 5분 58초", url: "https://fantia.jp/posts/4204148" },
+      { title: "和服4", type: "동인 영상", year: 2026, note: "판티아 · 6분 37초", url: "https://fantia.jp/posts/3943639" },
+      { title: "コスプレ5", type: "동인 영상", year: 2025, note: "판티아 · 3분 19초", url: "https://fantia.jp/posts/3827804" }
+    ]
+  },
+  {
     id: "flim13", name: "필름13", native: "Flim13 · フリム", r18: true,
     tags: ["MMD", "동인 영상"],
     bio: "판티아 ‘動画置場’에 작품과 제작 경과를 올림.",
