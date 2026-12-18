@@ -115,6 +115,11 @@ main { max-width: 1320px; margin: 0 auto; padding: 24px 32px 80px; }
 .act { display: flex; gap: 6px; margin-left: auto; }
 .act button { padding: 10px 14px; border-radius: 10px; background: #fff; border: 2px solid var(--line); font-size: 14px; font-weight: 700; color: var(--sub); }
 .act button.on { background: var(--pink); border-color: var(--pink); color: #fff; }
+.big.none { font-size: 18px; color: var(--sub); }
+.where { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
+.where small { color: var(--sub); font-size: 12px; font-weight: 700; margin-right: 4px; }
+.where button { padding: 6px 12px; border-radius: 999px; background: #fff; border: 2px solid var(--line); font-size: 13px; font-weight: 700; color: var(--sub); }
+.where button.on { background: var(--lav); border-color: var(--lav); color: #fff; }
 .content h4 { margin: 24px 0 8px; font-size: 16px; font-weight: 800; }
 .content h4::before { content: "▍"; color: var(--pink); }
 .content p { line-height: 1.75; margin: 0; }

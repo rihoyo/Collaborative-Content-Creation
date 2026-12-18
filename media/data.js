@@ -1,5 +1,7 @@
 // 작품 데이터. 이미지와 점수는 AniList(애니), 위키백과(실사 영화)에서 가져온 실제 URL.
-// score: AniList 평균 점수(100점 만점), members: AniList 등록 유저 수. 실사 영화는 비어 있음.
+// score: 100점 만점 공개 평점, members: 평가한 사람 수, scoreSource: 평점 출처(없으면 AniList).
+// 애니는 AniList 평균 점수, 실사 영화와 서양 애니는 IMDb 평점(10점) x 10. IMDb 값은 2026-12-19 기준.
+// imdb: IMDb 작품 번호(tt...). poster가 비어 있으면 화면에서 제목 이미지로 대신 보여 줌.
 // type: TV | 극장판 | 실사
 const TITLES = [
   {
@@ -709,11 +711,13 @@ const TITLES = [
     "type": "실사",
     "season": "",
     "studio": "",
-    "score": null,
-    "members": null,
+    "score": 85,
+    "members": 1100000,
     "color": "",
     "poster": "https://upload.wikimedia.org/wikipedia/en/5/53/Parasite_%282019_film%29.png",
-    "banner": ""
+    "banner": "",
+    "scoreSource": "IMDb",
+    "imdb": "tt6751668"
   },
   {
     "id": "oldboy",
@@ -731,11 +735,13 @@ const TITLES = [
     "type": "실사",
     "season": "",
     "studio": "",
-    "score": null,
-    "members": null,
+    "score": 83,
+    "members": 698000,
     "color": "",
     "poster": "https://upload.wikimedia.org/wikipedia/en/6/67/Oldboykoreanposter.jpg",
-    "banner": ""
+    "banner": "",
+    "scoreSource": "IMDb",
+    "imdb": "tt0364569"
   },
   {
     "id": "interstellar",
@@ -753,11 +759,13 @@ const TITLES = [
     "type": "실사",
     "season": "",
     "studio": "",
-    "score": null,
-    "members": null,
+    "score": 87,
+    "members": 2300000,
     "color": "",
     "poster": "https://upload.wikimedia.org/wikipedia/en/b/bc/Interstellar_film_poster.jpg",
-    "banner": ""
+    "banner": "",
+    "scoreSource": "IMDb",
+    "imdb": "tt0816692"
   },
   {
     "id": "matrix",
@@ -775,11 +783,13 @@ const TITLES = [
     "type": "실사",
     "season": "",
     "studio": "",
-    "score": null,
-    "members": null,
+    "score": 87,
+    "members": 2200000,
     "color": "",
     "poster": "https://upload.wikimedia.org/wikipedia/en/d/db/The_Matrix.png",
-    "banner": ""
+    "banner": "",
+    "scoreSource": "IMDb",
+    "imdb": "tt0133093"
   },
   {
     "id": "lalaland",
@@ -797,11 +807,13 @@ const TITLES = [
     "type": "실사",
     "season": "",
     "studio": "",
-    "score": null,
-    "members": null,
+    "score": 80,
+    "members": 718000,
     "color": "",
     "poster": "https://upload.wikimedia.org/wikipedia/en/a/ab/La_La_Land_%28film%29.png",
-    "banner": ""
+    "banner": "",
+    "scoreSource": "IMDb",
+    "imdb": "tt3783958"
   },
   {
     "id": "eeaao",
@@ -820,10 +832,159 @@ const TITLES = [
     "type": "실사",
     "season": "",
     "studio": "",
-    "score": null,
-    "members": null,
+    "score": 78,
+    "members": 580000,
     "color": "",
     "poster": "https://upload.wikimedia.org/wikipedia/en/1/1e/Everything_Everywhere_All_at_Once.jpg",
-    "banner": ""
+    "banner": "",
+    "scoreSource": "IMDb",
+    "imdb": "tt6710474"
+  },
+  {
+    "season": "",
+    "studio": "",
+    "color": "",
+    "poster": "",
+    "banner": "",
+    "id": "doomsday",
+    "title": "어벤져스: 둠스데이",
+    "native": "Avengers: Doomsday",
+    "type": "실사",
+    "year": 2026,
+    "country": "미국",
+    "director": "안소니 루소, 조 루소",
+    "genres": [
+      "액션",
+      "SF"
+    ],
+    "runtime": "150분",
+    "score": null,
+    "members": null,
+    "scoreSource": "IMDb",
+    "synopsis": "모든 세계를 파멸로 몰아넣으려는 닥터 둠에 맞서, 서로 다른 세계의 히어로들이 한자리에 모여 결전을 벌인다."
+  },
+  {
+    "season": "",
+    "studio": "",
+    "color": "",
+    "poster": "",
+    "banner": "",
+    "id": "dune3",
+    "title": "듄: 파트 3",
+    "native": "Dune: Part Three",
+    "type": "실사",
+    "year": 2026,
+    "country": "미국",
+    "director": "드니 빌뇌브",
+    "genres": [
+      "SF",
+      "액션",
+      "드라마"
+    ],
+    "runtime": "150분",
+    "score": null,
+    "members": null,
+    "scoreSource": "IMDb",
+    "imdb": "tt31378509",
+    "synopsis": "황제가 된 폴이 오랜 세월이 흐른 뒤 자신의 통치가 불러온 전쟁과 배신, 그리고 챠니와의 대립을 마주한다."
+  },
+  {
+    "season": "",
+    "studio": "",
+    "color": "",
+    "poster": "",
+    "banner": "",
+    "id": "dune2",
+    "title": "듄: 파트 2",
+    "native": "Dune: Part Two",
+    "type": "실사",
+    "year": 2024,
+    "country": "미국",
+    "director": "드니 빌뇌브",
+    "genres": [
+      "SF",
+      "액션",
+      "드라마"
+    ],
+    "runtime": "166분",
+    "score": 85,
+    "members": 631000,
+    "scoreSource": "IMDb",
+    "imdb": "tt15239678",
+    "synopsis": "가문을 잃은 폴이 챠니와 프레멘과 함께 하코넨 가문에 맞서 싸우며 예언된 운명과 마주한다."
+  },
+  {
+    "season": "",
+    "studio": "",
+    "color": "",
+    "poster": "",
+    "banner": "",
+    "id": "dune1",
+    "title": "듄",
+    "native": "Dune: Part One",
+    "type": "실사",
+    "year": 2021,
+    "country": "미국",
+    "director": "드니 빌뇌브",
+    "genres": [
+      "SF",
+      "모험",
+      "드라마"
+    ],
+    "runtime": "155분",
+    "score": 80,
+    "members": 1090000,
+    "scoreSource": "IMDb",
+    "imdb": "tt1160419",
+    "synopsis": "사막 행성 아라키스를 맡게 된 아트레이데스 가문의 후계자 폴이 음모에 휘말리며 자신의 운명을 깨닫기 시작한다."
+  },
+  {
+    "season": "",
+    "studio": "Walt Disney Animation Studios",
+    "color": "",
+    "poster": "",
+    "banner": "",
+    "id": "hexed",
+    "title": "헥스: 마녀왕국",
+    "native": "Hexed",
+    "type": "극장판",
+    "year": 2026,
+    "country": "미국",
+    "director": "제이슨 핸드, 폰 비라선손",
+    "genres": [
+      "판타지",
+      "모험",
+      "코미디"
+    ],
+    "runtime": "",
+    "score": null,
+    "members": null,
+    "scoreSource": "IMDb",
+    "imdb": "tt38077943",
+    "synopsis": "마법을 억누르던 팔찌가 풀리며 숨은 힘을 깨달은 빌리가 엄마 앨리스와 함께 마녀들의 세계 헥스로 향한다."
+  },
+  {
+    "season": "",
+    "studio": "CloverWorks",
+    "color": "",
+    "poster": "",
+    "banner": "",
+    "id": "grotesqqque",
+    "title": "그로테스크",
+    "native": "GROTESQQQUE -グロテスク-",
+    "type": "극장판",
+    "year": 2026,
+    "country": "일본",
+    "director": "니시고리 아츠시",
+    "genres": [
+      "SF",
+      "판타지",
+      "드라마"
+    ],
+    "runtime": "104분",
+    "score": null,
+    "members": null,
+    "scoreSource": "AniList",
+    "synopsis": "외계인 소녀, 아침이 오지 않는 도시의 소녀들, 멸망한 세계를 여행하는 뱀파이어 소녀들. 서로 다른 세 편의 이야기를 묶은 옴니버스 영화."
   }
 ];

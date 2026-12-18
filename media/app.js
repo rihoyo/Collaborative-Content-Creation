@@ -15,12 +15,14 @@ const posterOf = (t) => t.poster || fallbackPoster(t);
 // --- 저장소 ---
 const load = (key, fallback) => JSON.parse(localStorage.getItem(key) || JSON.stringify(fallback));
 const user = load(USER_KEY, { ratings: {}, wish: {}, watching: {}, comments: {} });
+user.where ||= {}; // 본 곳 기능 이전에 저장된 기록에는 이 칸이 없음
 const saveUser = () => localStorage.setItem(USER_KEY, JSON.stringify(user));
 const loadAdded = () => load(ADDED_KEY, []);
 
 const allTitles = () => [...loadAdded(), ...TITLES];
 const byId = (id) => allTitles().find((t) => t.id === id);
-const stars5 = (score) => (score / 20).toFixed(1); // AniList 100점 → 5점
+const stars5 = (score) => (score / 20).toFixed(1); // 100점 → 5점
+const sourceOf = (t) => t.scoreSource || "AniList";
 
 const state = { view: "home", genre: "전체", sort: "score", query: "", hero: 0 };
 let heroTimer;
@@ -96,9 +98,10 @@ function showHero(i) {
 function renderHome() {
   const all = allTitles();
   const anime = all.filter((t) => t.type !== "실사");
+  const anilist = anime.filter((t) => sourceOf(t) === "AniList" && t.score);
   return (
     heroHTML() +
-    section("AniList 평점 TOP 10", "ランキング", [...anime].sort((a, b) => b.score - a.score).slice(0, 10), true) +
+    section("AniList 평점 TOP 10", "ランキング", [...anilist].sort((a, b) => b.score - a.score).slice(0, 10), true) +
     section("가장 많이 본 작품", "人気作品", [...anime].sort((a, b) => b.members - a.members).slice(0, 12)) +
     section("내가 찜한 작품", "お気に入り", all.filter((t) => user.wish[t.id])) +
     section("최근 2년 신작", "新作アニメ", anime.filter((t) => t.year >= 2023).sort((a, b) => b.year - a.year)) +
@@ -218,11 +221,17 @@ function openDetail(id) {
           </div>
           <div class="rate-box">
             <div><small id="rateLabel">${mine ? `내 평가 ${mine.toFixed(1)}` : "평가하기"}</small><div class="stars" id="stars">${starsHTML(mine)}</div></div>
-            ${t.score ? `<div><small>AniList 평균 (${t.members.toLocaleString()}명)</small><div class="big">★ ${stars5(t.score)}</div></div>` : ""}
+            ${t.score
+              ? `<div><small>${sourceOf(t)} 평균 (${t.members.toLocaleString()}명)</small><div class="big">★ ${stars5(t.score)}</div></div>`
+              : `<div><small>${sourceOf(t)} 평균</small><div class="big none">집계 전</div></div>`}
             <div class="act">
               <button data-toggle="wish" class="${user.wish[id] ? "on" : ""}">♥ 찜</button>
               <button data-toggle="watching" class="${user.watching[id] ? "on" : ""}">▶ 보는 중</button>
             </div>
+          </div>
+          <div class="where">
+            <small>본 곳</small>
+            ${PLATFORMS.map((p) => `<button data-where="${p.id}" class="${(user.where[id] || []).includes(p.id) ? "on" : ""}">${esc(p.label)}</button>`).join("")}
           </div>
           <h4>작품 정보</h4>
           <dl class="meta-list">
@@ -231,7 +240,7 @@ function openDetail(id) {
             <dt>분량</dt><dd>${esc(t.runtime || "-")}</dd>
             <dt>제작 국가</dt><dd>${esc(t.country || "-")}</dd>
             ${t.anilist ? `<dt>외부 링크</dt><dd><a href="https://anilist.co/anime/${t.anilist}" target="_blank" rel="noopener">AniList ↗</a></dd>` : ""}
-          </dl>
+            ${t.imdb ? `<dt>외부 링크</dt><dd><a href="https://www.imdb.com/title/${t.imdb}/" target="_blank" rel="noopener">IMDb ↗</a></dd>` : ""}          </dl>
           <h4>줄거리</h4>
           <p>${esc(t.synopsis || "줄거리 정보 없음.")}</p>
           <h4>내 감상 메모</h4>
@@ -271,6 +280,15 @@ detail.addEventListener("click", (e) => {
     saveUser();
     paintStars($("#stars"), user.ratings[id] || 0);
     $("#rateLabel").textContent = user.ratings[id] ? `내 평가 ${v.toFixed(1)}` : "평가하기";
+    return;
+  }
+  const where = e.target.dataset.where;
+  if (where) {
+    const list = user.where[id] || [];
+    user.where[id] = list.includes(where) ? list.filter((p) => p !== where) : [...list, where];
+    if (!user.where[id].length) delete user.where[id];
+    saveUser();
+    e.target.classList.toggle("on", !!user.where[id]?.includes(where));
     return;
   }
   const toggle = e.target.dataset.toggle;
